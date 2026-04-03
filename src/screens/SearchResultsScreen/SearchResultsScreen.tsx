@@ -164,7 +164,6 @@ export const SearchResultsScreen: React.FC<SearchResultsScreenProps> = ({
         />
 
         <FilterBar
-          totalResults={totalResults}
           condition={filters.condition}
           onConditionChange={setCondition}
           onFilterPress={handleFilterPress}

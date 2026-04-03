@@ -2,11 +2,10 @@ import React from 'react';
 import { View, TouchableOpacity } from 'react-native';
 import { Text } from '@shared/components/base';
 import { colors } from '@core/theme';
-import type { Condition, SortOption } from '@core/types';
+import type { Condition } from '@core/types';
 import { styles } from '../styles';
 
 interface FilterBarProps {
-  totalResults: number;
   condition: Condition;
   onConditionChange: (condition: Condition) => void;
   onFilterPress: () => void;
@@ -18,7 +17,6 @@ interface FilterBarProps {
 }
 
 export const FilterBar: React.FC<FilterBarProps> = ({
-  totalResults,
   condition,
   onConditionChange,
   onFilterPress,

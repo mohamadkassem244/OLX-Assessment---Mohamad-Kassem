@@ -1,5 +1,5 @@
 import { StyleSheet, Dimensions } from 'react-native';
-import { colors, spacing, borderRadius, fontSize, fontWeight } from '@core/theme';
+import { colors, spacing, borderRadius } from '@core/theme';
 
 const CARD_WIDTH = (Dimensions.get('window').width - spacing.lg * 3) / 2;
 

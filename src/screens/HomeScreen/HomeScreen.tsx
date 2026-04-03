@@ -20,7 +20,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
   const setCategoryId = useFilterStore((s) => s.setCategoryId);
   const setSearchTextStore = useFilterStore((s) => s.setSearchText);
 
-  const { data: categories = [], isLoading: categoriesLoading } = useCategories();
+  const { data: categories = [] } = useCategories();
 
   const {
     data: adsData,
