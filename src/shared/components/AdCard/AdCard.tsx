@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
-import { View, Image, TouchableOpacity } from 'react-native';
-import { Text } from '@shared/components/base';
+import { View, TouchableOpacity } from 'react-native';
+import { Text, CachedImage } from '@shared/components/base';
 import { colors } from '@core/theme';
 import type { Ad } from '@core/types';
 import { styles } from './styles';
@@ -35,8 +35,8 @@ const AdCardComponent: React.FC<AdCardProps> = ({ ad, onPress, language = 'en' }
     <TouchableOpacity style={styles.container} onPress={() => onPress(ad)} activeOpacity={0.85}>
       <View style={styles.imageWrapper}>
         {hasImage ? (
-          <Image
-            source={{ uri: ad.images[0].url }}
+          <CachedImage
+            uri={ad.images[0].url}
             style={styles.image}
             resizeMode="cover"
           />
