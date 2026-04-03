@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { HomeStackParamList } from './types';
 import { colors } from '@core/theme';
 import { HomeScreen } from '@screens/HomeScreen';
+import { SearchResultsScreen } from '@screens/SearchResultsScreen';
 
 // Placeholder for screens not yet created
 const PlaceholderScreen = () => null;
@@ -18,7 +19,7 @@ export const HomeStackNavigator: React.FC = () => {
         animation: 'slide_from_right',
       }}>
       <Stack.Screen name="Home" component={HomeScreen} />
-      <Stack.Screen name="SearchResults" component={PlaceholderScreen} />
+      <Stack.Screen name="SearchResults" component={SearchResultsScreen} />
       <Stack.Screen
         name="Filters"
         component={PlaceholderScreen}
