@@ -1,0 +1,31 @@
+import React from 'react';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { HomeStackParamList } from './types';
+import { colors } from '@core/theme';
+
+// Lazy imports to be replaced with actual screen components
+const PlaceholderScreen = () => null;
+
+const Stack = createNativeStackNavigator<HomeStackParamList>();
+
+export const HomeStackNavigator: React.FC = () => {
+  return (
+    <Stack.Navigator
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: colors.background },
+        animation: 'slide_from_right',
+      }}>
+      <Stack.Screen name="Home" component={PlaceholderScreen} />
+      <Stack.Screen name="SearchResults" component={PlaceholderScreen} />
+      <Stack.Screen
+        name="Filters"
+        component={PlaceholderScreen}
+        options={{
+          presentation: 'modal',
+          animation: 'slide_from_bottom',
+        }}
+      />
+    </Stack.Navigator>
+  );
+};
