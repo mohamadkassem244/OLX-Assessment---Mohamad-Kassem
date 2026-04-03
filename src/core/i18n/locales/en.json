@@ -1,0 +1,56 @@
+{
+  "common": {
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "cancel": "Cancel",
+    "apply": "Apply",
+    "reset": "Reset",
+    "seeResults": "See {{count}} Results",
+    "noResults": "No results found",
+    "retry": "Retry",
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "allCategories": "All Categories",
+    "allLocations": "All Lebanon",
+    "sell": "SELL",
+    "new": "New",
+    "used": "Used",
+    "all": "All"
+  },
+  "home": {
+    "title": "OLX Lebanon",
+    "searchPlaceholder": "Find Cars, Mobile Phones and more...",
+    "categories": "Browse Categories",
+    "featuredAds": "Featured Ads",
+    "recentAds": "Fresh Recommendations"
+  },
+  "search": {
+    "results": "{{count}} Results",
+    "sortNewest": "Newest First",
+    "sortPriceAsc": "Price: Low to High",
+    "sortPriceDesc": "Price: High to Low",
+    "condition": "Condition"
+  },
+  "filters": {
+    "title": "Filters",
+    "category": "Category",
+    "location": "Location",
+    "priceRange": "Price Range",
+    "priceMin": "Min",
+    "priceMax": "Max",
+    "condition": "Condition",
+    "kilometers": "Kilometers",
+    "year": "Year",
+    "brand": "Brand",
+    "color": "Color",
+    "searchText": "Keyword"
+  },
+  "tabs": {
+    "home": "Home",
+    "myAds": "My Ads",
+    "sell": "Sell",
+    "chat": "Chat",
+    "account": "My Account"
+  }
+}

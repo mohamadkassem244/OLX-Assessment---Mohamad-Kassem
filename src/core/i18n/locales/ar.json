@@ -1,0 +1,56 @@
+{
+  "common": {
+    "search": "بحث",
+    "filter": "تصفية",
+    "sort": "ترتيب",
+    "cancel": "إلغاء",
+    "apply": "تطبيق",
+    "reset": "إعادة تعيين",
+    "seeResults": "عرض {{count}} نتيجة",
+    "noResults": "لا توجد نتائج",
+    "retry": "إعادة المحاولة",
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ ما",
+    "allCategories": "جميع الفئات",
+    "allLocations": "كل لبنان",
+    "sell": "بيع",
+    "new": "جديد",
+    "used": "مستعمل",
+    "all": "الكل"
+  },
+  "home": {
+    "title": "أو إل إكس لبنان",
+    "searchPlaceholder": "ابحث عن سيارات، هواتف والمزيد...",
+    "categories": "تصفح الفئات",
+    "featuredAds": "إعلانات مميزة",
+    "recentAds": "توصيات جديدة"
+  },
+  "search": {
+    "results": "{{count}} نتيجة",
+    "sortNewest": "الأحدث أولاً",
+    "sortPriceAsc": "السعر: من الأقل للأعلى",
+    "sortPriceDesc": "السعر: من الأعلى للأقل",
+    "condition": "الحالة"
+  },
+  "filters": {
+    "title": "التصفية",
+    "category": "الفئة",
+    "location": "الموقع",
+    "priceRange": "نطاق السعر",
+    "priceMin": "الحد الأدنى",
+    "priceMax": "الحد الأقصى",
+    "condition": "الحالة",
+    "kilometers": "الكيلومترات",
+    "year": "السنة",
+    "brand": "العلامة التجارية",
+    "color": "اللون",
+    "searchText": "كلمة البحث"
+  },
+  "tabs": {
+    "home": "الرئيسية",
+    "myAds": "إعلاناتي",
+    "sell": "بيع",
+    "chat": "الدردشة",
+    "account": "حسابي"
+  }
+}
