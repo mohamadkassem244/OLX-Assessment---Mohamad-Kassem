@@ -1,97 +1,172 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# OLX Lebanon — React Native Technical Assessment
 
-# Getting Started
+A production-grade React Native CLI application that reproduces the OLX Lebanon mobile experience with 3 core screens: **Home**, **Search Results**, and **Filters**.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Author
 
-## Step 1: Start Metro
+**Mohamad Kassem** — Mobile Developer Engineer Assessment for OLX Lebanon (Dubizzle MENA)
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Tech Stack
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+| Technology | Purpose |
+|---|---|
+| React Native CLI 0.84.1 | Cross-platform mobile framework |
+| TypeScript (strict) | Type safety, no `any` |
+| React Navigation v6 | Stack + Bottom Tab navigation |
+| TanStack React Query v5 | Server state, caching, infinite queries |
+| Zustand | Client state (filter store) |
+| Axios | HTTP client with NDJSON support |
+| i18next + react-i18next | English / Arabic i18n with RTL |
 
-```sh
-# Using npm
-npm start
+## Architecture
 
-# OR using Yarn
-yarn start
+### Design Principles (SOLID)
+- **S** — Single Responsibility: Each file has one purpose (component, hook, API service, utility)
+- **O** — Open/Closed: Dynamic filter renderers via registry — add new field types without modifying existing code
+- **L** — Liskov Substitution: All renderers conform to `FilterFieldRendererProps` interface
+- **I** — Interface Segregation: Small focused interfaces per domain (Ad, Category, Filter, Location)
+- **D** — Dependency Inversion: Screens → hooks → API services → HTTP client abstraction
+
+### Design Patterns
+- **Repository** — API services abstract data access (`categoriesApi`, `adsApi`, `locationsApi`)
+- **Adapter** — `queryBuilder` transforms `FilterState` → Elasticsearch NDJSON body
+- **Strategy + Registry** — Dynamic filter renderers mapped by field type
+- **Observer** — Zustand store with granular selectors
+- **Container/Presenter** — Smart screens, dumb UI components
+
+### Folder Structure
+
+```
+src/
+├── app/                    # App entry, providers (Query, Navigation, I18n)
+├── core/
+│   ├── api/                # Axios clients, endpoints, NDJSON helper
+│   ├── i18n/               # i18next config, AR/EN translations, RTL hooks
+│   ├── theme/              # Design tokens (colors, spacing, typography)
+│   └── types/              # Domain models (Ad, Category, Location, Filter)
+├── features/
+│   ├── ads/                # Ads API, query builder, useAds hook
+│   ├── categories/         # Categories API, useCategories hook
+│   ├── filters/            # Filter store, category fields, dynamic renderers
+│   └── locations/          # Locations API, useLocations hook
+├── navigation/             # Stack + Tab navigators, typed routes
+├── screens/
+│   ├── HomeScreen/         # Home with hero, categories, ads grid
+│   ├── SearchResultsScreen/# Infinite scroll, condition tabs, sorting
+│   └── FiltersScreen/      # Dynamic filters, pickers, sticky CTA
+└── shared/
+    ├── components/         # Reusable UI (AdCard, SearchBar, base primitives)
+    └── hooks/              # useDebounce, shared utilities
 ```
 
-## Step 2: Build and run your app
+## APIs Integrated
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+| API | Endpoint |
+|---|---|
+| Categories | `GET https://www.olx.com.lb/api/categories` |
+| Category Fields | `GET https://www.olx.com.lb/api/categoryFields` |
+| Ads Search | `POST https://search.mena.sector.run/_msearch` |
+| Locations | `POST https://search.mena.sector.run/_msearch` |
 
-### Android
+### Query Builder
 
-```sh
-# Using npm
-npm run android
+A pure, testable function that transforms `FilterState` into Elasticsearch `_msearch` NDJSON body:
+- Only includes clauses for non-null/non-empty values
+- Supports `term`, `terms`, `range`, `multi_match` queries
+- Sorting: newest, price ascending/descending
+- Pagination via `from` / `size`
 
-# OR using Yarn
-yarn android
+## Features
+
+### Home Screen
+- Location selector header
+- Search bar with clear functionality
+- Horizontal scrollable category list with emoji icons
+- Recent ads grid with pull-to-refresh
+- Skeleton loading states
+
+### Search Results Screen
+- Back navigation with inline search bar
+- Result count and sort controls (cycle through newest/price)
+- Condition tabs (All / New / Used)
+- 2-column FlatList with infinite scroll
+- Debounced search input (400ms)
+- Loading, empty, and error states
+
+### Filters Screen
+- Modal presentation with slide-from-bottom animation
+- Keyword search, Category picker, Location picker
+- Price range inputs (numeric only)
+- Dynamic filters from `categoryFields` API via strategy pattern
+- Sticky "Apply" CTA button
+- Reset all functionality
+
+### Dynamic Filter Renderers
+| Field Type | Renderer |
+|---|---|
+| `enum` | Horizontal chip selector (single) |
+| `multi_enum` | Horizontal chip selector (multi) |
+| `range` | Min/Max numeric inputs |
+| `boolean` | Toggle switch |
+| `text` | Text input |
+
+### i18n & RTL
+- English and Arabic translations
+- RTL layout support via `I18nManager`
+- Language-aware field name display
+- Device language auto-detection
+
+## Getting Started
+
+### Prerequisites
+- Node.js >= 18
+- React Native CLI
+- Android SDK / Xcode
+
+### Installation
+
+```bash
+cd olx_mohamad_kassem
+npm install
 ```
 
-### iOS
+### Running
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+```bash
+# Android
+npx react-native run-android
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+# iOS
+cd ios && pod install && cd ..
+npx react-native run-ios
 ```
 
-Then, and every time you update your native dependencies, run:
+### Build APK
 
-```sh
-bundle exec pod install
+```bash
+cd android
+./gradlew assembleRelease
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+The APK will be at `android/app/build/outputs/apk/release/app-release.apk`.
 
-```sh
-# Using npm
-npm run ios
+## Performance Considerations
 
-# OR using Yarn
-yarn ios
-```
+- `memo` on AdCard component for list virtualization
+- `CachedImage` wrapper with loading/error states
+- FlatList optimized: `removeClippedSubviews`, `maxToRenderPerBatch`, `windowSize`
+- Debounced search input (400ms)
+- React Query stale time: 5min (default), 30min (categories/locations)
+- Zustand granular selectors prevent unnecessary re-renders
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## Commit History
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+The project follows conventional commits with incremental, meaningful changes:
+- `init`: Project scaffold
+- `chore`: Tooling, dependencies
+- `feat(core)`: Theme, API, types
+- `feat(shared)`: UI primitives
+- `feat(categories|ads|filters)`: Feature modules
+- `feat(home|search|filters)`: Screen implementations
+- `perf`: Optimizations
+- `docs`: README
