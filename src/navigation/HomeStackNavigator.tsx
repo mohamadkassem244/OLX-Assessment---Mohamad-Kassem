@@ -2,8 +2,9 @@ import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { HomeStackParamList } from './types';
 import { colors } from '@core/theme';
+import { HomeScreen } from '@screens/HomeScreen';
 
-// Lazy imports to be replaced with actual screen components
+// Placeholder for screens not yet created
 const PlaceholderScreen = () => null;
 
 const Stack = createNativeStackNavigator<HomeStackParamList>();
@@ -16,7 +17,7 @@ export const HomeStackNavigator: React.FC = () => {
         contentStyle: { backgroundColor: colors.background },
         animation: 'slide_from_right',
       }}>
-      <Stack.Screen name="Home" component={PlaceholderScreen} />
+      <Stack.Screen name="Home" component={HomeScreen} />
       <Stack.Screen name="SearchResults" component={PlaceholderScreen} />
       <Stack.Screen
         name="Filters"
