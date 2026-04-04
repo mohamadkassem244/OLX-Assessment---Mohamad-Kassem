@@ -42,15 +42,6 @@ const SearchIcon: React.FC = () => (
   </Svg>
 );
 
-const LocationPinIcon: React.FC<{ color?: string }> = ({ color = '#E5533D' }) => (
-  <Svg width={18} height={18} viewBox="0 0 24 24" fill="none">
-    <Path
-      d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"
-      fill={color}
-    />
-  </Svg>
-);
-
 const CurrentLocationIcon: React.FC = () => (
   <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
     <Circle cx={12} cy={12} r={8} stroke="#E5533D" strokeWidth={2} fill="none" />
@@ -71,21 +62,32 @@ const BackArrow: React.FC = () => (
 );
 
 export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, route }) => {
-  const { parentExternalID, parentName } = route.params ?? {};
   const { i18n } = useTranslation();
   const language = (i18n.language === 'ar' ? 'ar' : 'en') as 'en' | 'ar';
   const insets = useSafeAreaInsets();
   const setLocationId = useFilterStore((s) => s.setLocationId);
   const [searchText, setSearchText] = useState('');
+  const [isInputFocused, setIsInputFocused] = useState(false);
 
-  const isSubLevel = !!parentExternalID;
+  // In-place navigation state
+  const [currentParentID, setCurrentParentID] = useState<string | undefined>(
+    route.params?.parentExternalID,
+  );
+  const [currentParentName, setCurrentParentName] = useState<string | undefined>(
+    route.params?.parentName,
+  );
+  const [navHistory, setNavHistory] = useState<
+    Array<{ parentID?: string; parentName?: string }>
+  >([]);
+
+  const isSubLevel = !!currentParentID;
 
   // Fetch top-level regions
   const { data: regions = [], isLoading: regionsLoading } = useLocations(language);
 
   // Fetch sub-locations if drilling into a region
   const { data: subLocations = [], isLoading: subLoading } = useSubLocations(
-    parentExternalID ?? null,
+    currentParentID ?? null,
     language,
   );
 
@@ -108,22 +110,39 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
 
   const handleLocationSelect = useCallback(
     (location: Location) => {
-      setLocationId(location.externalID);
-      navigation.popToTop();
+      const locName = language === 'ar' ? location.name_l1 : location.name;
+      setLocationId(location.externalID, locName);
+      navigation.goBack();
     },
-    [setLocationId, navigation],
+    [setLocationId, navigation, language],
   );
 
   const handleRegionDrillDown = useCallback(
     (location: Location) => {
       const locName = language === 'ar' ? location.name_l1 : location.name;
-      navigation.push('Locations', {
-        parentExternalID: location.externalID,
-        parentName: locName,
-      });
+      setNavHistory((prev) => [
+        ...prev,
+        { parentID: currentParentID, parentName: currentParentName },
+      ]);
+      setCurrentParentID(location.externalID);
+      setCurrentParentName(locName);
     },
-    [language, navigation],
+    [language, currentParentID, currentParentName],
   );
+
+  const handleBack = useCallback(() => {
+    if (navHistory.length > 0) {
+      const prev = navHistory[navHistory.length - 1];
+      setNavHistory((h) => h.slice(0, -1));
+      setCurrentParentID(prev.parentID);
+      setCurrentParentName(prev.parentName);
+    } else if (isSubLevel) {
+      setCurrentParentID(undefined);
+      setCurrentParentName(undefined);
+    } else {
+      navigation.goBack();
+    }
+  }, [navHistory, isSubLevel, navigation]);
 
   const handlePress = useCallback(
     (location: Location) => {
@@ -137,8 +156,8 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
   );
 
   const handleSeeAllLebanon = useCallback(() => {
-    setLocationId('0-1');
-    navigation.popToTop();
+    setLocationId('0-1', 'Lebanon');
+    navigation.goBack();
   }, [setLocationId, navigation]);
 
   const handleClear = useCallback(() => {
@@ -170,7 +189,6 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
           style={styles.regionRow}
           onPress={() => handlePress(item)}
           activeOpacity={0.6}>
-          <LocationPinIcon />
           <Text style={styles.regionName} numberOfLines={1}>
             {label}
           </Text>
@@ -200,7 +218,6 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
           style={styles.actionRow}
           onPress={handleSeeAllLebanon}
           activeOpacity={0.6}>
-          <LocationPinIcon />
           <Text style={styles.seeAllText}>See all in Lebanon</Text>
         </TouchableOpacity>
 
@@ -217,13 +234,13 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
-          onPress={() => navigation.goBack()}
+          onPress={handleBack}
           style={styles.headerButton}
           activeOpacity={0.7}>
           {isSubLevel ? <BackArrow /> : <CloseIcon />}
         </TouchableOpacity>
         <Text style={styles.headerTitle} numberOfLines={1}>
-          {isSubLevel ? parentName : 'Locations'}
+          {isSubLevel ? currentParentName : 'Locations'}
         </Text>
       </View>
 
@@ -237,11 +254,13 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
             placeholderTextColor={colors.textTertiary}
             value={searchText}
             onChangeText={setSearchText}
+            onFocus={() => setIsInputFocused(true)}
+            onBlur={() => setIsInputFocused(false)}
             autoCorrect={false}
             autoCapitalize="none"
           />
         </View>
-        {searchText.length > 0 && (
+        {(isInputFocused || searchText.length > 0) && (
           <TouchableOpacity onPress={handleClear} style={styles.clearButton} activeOpacity={0.7}>
             <Text style={styles.clearText}>Clear</Text>
           </TouchableOpacity>
