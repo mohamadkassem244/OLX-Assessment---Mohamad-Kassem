@@ -12,7 +12,7 @@
     "loading": "جاري التحميل...",
     "error": "حدث خطأ ما",
     "allCategories": "جميع الفئات",
-    "allLocations": "كل لبنان",
+    "allLocations": "لبنان",
     "sell": "بيع",
     "new": "جديد",
     "used": "مستعمل",
@@ -24,7 +24,7 @@
     "categories": "جميع الفئات",
     "seeAll": "عرض الكل",
     "featuredAds": "إعلانات مميزة",
-    "recentAds": "توصيات جديدة"
+    "recentAds": "سيارات للبيع"
   },
   "search": {
     "results": "{{count}} نتيجة",

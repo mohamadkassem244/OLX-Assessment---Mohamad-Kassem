@@ -46,8 +46,15 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
 
   const handleCategoryPress = useCallback(
     (category: Category) => {
-      setCategoryId(category.externalID);
-      navigation.navigate('SearchResults', { categoryId: category.externalID });
+      if (category.children && category.children.length > 0) {
+        navigation.navigate('Categories', {
+          parentId: category.externalID,
+          title: category.name,
+        });
+      } else {
+        setCategoryId(category.externalID);
+        navigation.navigate('SearchResults', { categoryId: category.externalID });
+      }
     },
     [setCategoryId, navigation],
   );
@@ -68,7 +75,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
   }, []);
 
   const handleSeeAllCategories = useCallback(() => {
-    navigation.navigate('SearchResults', {});
+    navigation.navigate('Categories', {});
   }, [navigation]);
 
   return (

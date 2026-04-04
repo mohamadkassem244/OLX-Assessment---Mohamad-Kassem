@@ -1,25 +1,31 @@
 import { StyleSheet } from 'react-native';
-import { colors, spacing, borderRadius } from '@core/theme';
+import { spacing } from '@core/theme';
 
 export const styles = StyleSheet.create({
   container: {
     alignItems: 'center',
-    width: 80,
-    marginRight: spacing.md,
+    width: 76,
+    marginRight: spacing.sm,
   },
   iconWrapper: {
-    width: 56,
-    height: 56,
-    borderRadius: borderRadius.xl,
-    backgroundColor: colors.chipDefault,
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    backgroundColor: '#FFCE32',
+    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: spacing.xs,
   },
   iconText: {
-    fontSize: 24,
+    fontSize: 26,
+  },
+  iconImage: {
+    width: 60,
+    height: 60,
   },
   label: {
     textAlign: 'center',
+    fontSize: 11,
   },
 });

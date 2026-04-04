@@ -6,6 +6,7 @@ export type HomeStackParamList = {
   Home: undefined;
   SearchResults: { categoryId?: string; searchText?: string } | undefined;
   Filters: undefined;
+  Categories: { parentId?: string; title?: string } | undefined;
 };
 
 export type MainTabParamList = {
@@ -28,4 +29,6 @@ export type HomeScreenProps = CompositeScreenProps<
 
 export type SearchResultsScreenProps = NativeStackScreenProps<HomeStackParamList, 'SearchResults'>;
 
+
+export type CategoriesScreenProps = NativeStackScreenProps<HomeStackParamList, 'Categories'>;
 export type FiltersScreenProps = NativeStackScreenProps<HomeStackParamList, 'Filters'>;

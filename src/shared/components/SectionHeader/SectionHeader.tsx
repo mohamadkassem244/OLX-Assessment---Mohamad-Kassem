@@ -20,7 +20,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
       <Text variant="subheading">{title}</Text>
       {actionLabel && onAction && (
         <TouchableOpacity onPress={onAction} style={styles.seeAll} activeOpacity={0.7}>
-          <Text variant="bodyBold" color={colors.primary}>
+          <Text variant="bodyBold" color="#57b9df" style={{ textDecorationLine: 'underline' }}>
             {actionLabel}
           </Text>
         </TouchableOpacity>

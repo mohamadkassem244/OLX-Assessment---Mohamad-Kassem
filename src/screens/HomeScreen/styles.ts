@@ -14,8 +14,17 @@ export const styles = StyleSheet.create({
   locationRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    flex: 1,
+  },
+  topRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     paddingHorizontal: spacing.lg,
     marginBottom: spacing.md,
+  },
+  notificationButton: {
+    padding: spacing.xs,
   },
   locationIcon: {
     marginRight: spacing.sm,

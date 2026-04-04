@@ -1,17 +1,19 @@
-import React, { useRef, useState, useEffect, useCallback } from 'react';
+import React, { useRef, useEffect, useCallback, useMemo } from 'react';
 import {
   View,
   FlatList,
   Image,
   Dimensions,
   StyleSheet,
-  ViewToken,
+  NativeSyntheticEvent,
+  NativeScrollEvent,
 } from 'react-native';
-import { colors, spacing } from '@core/theme';
+import { colors } from '@core/theme';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
-const CAROUSEL_HEIGHT = 180;
+const CAROUSEL_HEIGHT = Math.round(SCREEN_WIDTH * (623 / 1567));
 const AUTO_SCROLL_INTERVAL = 4000;
+const LOOP_MULTIPLIER = 100;
 
 interface CarouselProps {
   images: string[];
@@ -19,61 +21,70 @@ interface CarouselProps {
 
 export const Carousel: React.FC<CarouselProps> = ({ images }) => {
   const flatListRef = useRef<FlatList<string>>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const activeIndexRef = useRef(0);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const onViewableItemsChanged = useCallback(
-    ({ viewableItems }: { viewableItems: ViewToken[] }) => {
-      if (viewableItems.length > 0 && viewableItems[0].index != null) {
-        setActiveIndex(viewableItems[0].index);
-      }
-    },
-    [],
-  );
+  // Create a virtually infinite list by repeating images many times
+  const loopedData = useMemo(() => {
+    if (images.length === 0) return [];
+    const arr: string[] = [];
+    for (let i = 0; i < LOOP_MULTIPLIER; i++) {
+      arr.push(...images);
+    }
+    return arr;
+  }, [images]);
 
-  const viewabilityConfig = useRef({ itemVisiblePercentThreshold: 50 }).current;
+  const initialIndex = useMemo(
+    () => Math.floor(LOOP_MULTIPLIER / 2) * images.length,
+    [images.length],
+  );
 
   const scrollToIndex = useCallback(
     (index: number) => {
-      if (flatListRef.current && images.length > 0) {
-        flatListRef.current.scrollToIndex({
-          index: index % images.length,
+      if (flatListRef.current && loopedData.length > 0) {
+        flatListRef.current.scrollToOffset({
+          offset: index * SCREEN_WIDTH,
           animated: true,
         });
       }
     },
-    [images.length],
+    [loopedData.length],
   );
 
-  useEffect(() => {
+  const startAutoScroll = useCallback(() => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
     if (images.length <= 1) return;
 
     intervalRef.current = setInterval(() => {
-      setActiveIndex((prev) => {
-        const next = (prev + 1) % images.length;
-        scrollToIndex(next);
-        return next;
-      });
+      activeIndexRef.current += 1;
+      scrollToIndex(activeIndexRef.current);
     }, AUTO_SCROLL_INTERVAL);
+  }, [images.length, scrollToIndex]);
 
+  useEffect(() => {
+    if (images.length > 0) {
+      activeIndexRef.current = initialIndex;
+      setTimeout(() => {
+        flatListRef.current?.scrollToOffset({
+          offset: initialIndex * SCREEN_WIDTH,
+          animated: false,
+        });
+      }, 50);
+    }
+    startAutoScroll();
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
-  }, [images.length, scrollToIndex]);
+  }, [images.length, initialIndex, startAutoScroll]);
 
   const handleScrollBegin = () => {
     if (intervalRef.current) clearInterval(intervalRef.current);
   };
 
-  const handleScrollEnd = () => {
-    if (images.length <= 1) return;
-    intervalRef.current = setInterval(() => {
-      setActiveIndex((prev) => {
-        const next = (prev + 1) % images.length;
-        scrollToIndex(next);
-        return next;
-      });
-    }, AUTO_SCROLL_INTERVAL);
+  const handleMomentumEnd = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const offsetX = e.nativeEvent.contentOffset.x;
+    activeIndexRef.current = Math.round(offsetX / SCREEN_WIDTH);
+    startAutoScroll();
   };
 
   const renderItem = ({ item }: { item: string }) => (
@@ -90,35 +101,21 @@ export const Carousel: React.FC<CarouselProps> = ({ images }) => {
     <View style={carouselStyles.container}>
       <FlatList
         ref={flatListRef}
-        data={images}
+        data={loopedData}
         renderItem={renderItem}
         keyExtractor={(_, index) => String(index)}
         horizontal
         pagingEnabled
         showsHorizontalScrollIndicator={false}
-        onViewableItemsChanged={onViewableItemsChanged}
-        viewabilityConfig={viewabilityConfig}
         onScrollBeginDrag={handleScrollBegin}
-        onScrollEndDrag={handleScrollEnd}
+        onMomentumScrollEnd={handleMomentumEnd}
         getItemLayout={(_, index) => ({
           length: SCREEN_WIDTH,
           offset: SCREEN_WIDTH * index,
           index,
         })}
+        initialScrollIndex={initialIndex}
       />
-      {images.length > 1 && (
-        <View style={carouselStyles.pagination}>
-          {images.map((_, i) => (
-            <View
-              key={i}
-              style={[
-                carouselStyles.dot,
-                i === activeIndex && carouselStyles.dotActive,
-              ]}
-            />
-          ))}
-        </View>
-      )}
     </View>
   );
 };
@@ -132,27 +129,5 @@ const carouselStyles = StyleSheet.create({
   image: {
     width: SCREEN_WIDTH,
     height: CAROUSEL_HEIGHT,
-  },
-  pagination: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    position: 'absolute',
-    bottom: spacing.sm,
-    left: 0,
-    right: 0,
-  },
-  dot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: 'rgba(255,255,255,0.5)',
-    marginHorizontal: 3,
-  },
-  dotActive: {
-    backgroundColor: colors.white,
-    width: 8,
-    height: 8,
-    borderRadius: 4,
   },
 });

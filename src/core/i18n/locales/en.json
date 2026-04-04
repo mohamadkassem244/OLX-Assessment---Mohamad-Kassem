@@ -12,7 +12,7 @@
     "loading": "Loading...",
     "error": "Something went wrong",
     "allCategories": "All Categories",
-    "allLocations": "All Lebanon",
+    "allLocations": "Lebanon",
     "sell": "SELL",
     "new": "New",
     "used": "Used",
@@ -24,7 +24,7 @@
     "categories": "All Categories",
     "seeAll": "See All",
     "featuredAds": "Featured Ads",
-    "recentAds": "Fresh Recommendations"
+    "recentAds": "Cars for Sale"
   },
   "search": {
     "results": "{{count}} Results",
