@@ -6,7 +6,7 @@ export type HomeStackParamList = {
   Home: undefined;
   SearchResults: { categoryId?: string; searchText?: string } | undefined;
   Filters: undefined;
-  Categories: { parentId?: string; title?: string } | undefined;
+  Categories: { parentId?: string; title?: string; selectMode?: boolean } | undefined;
 };
 
 export type MainTabParamList = {

@@ -67,17 +67,23 @@
   },
   "filters": {
     "title": "Filters",
+    "clearAll": "Clear all",
     "category": "Category",
+    "change": "Change",
     "location": "Location",
+    "price": "Price",
     "priceRange": "Price Range",
     "priceMin": "Min",
     "priceMax": "Max",
     "condition": "Condition",
+    "any": "Any",
     "kilometers": "Kilometers",
     "year": "Year",
     "brand": "Brand",
     "color": "Color",
-    "searchText": "Keyword"
+    "searchText": "Keyword",
+    "seeResults": "See results",
+    "showVerifiedFirst": "Show Verified Accounts first"
   },
   "account": {
     "name": "Mohamad Kassem",

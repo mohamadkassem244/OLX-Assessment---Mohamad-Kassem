@@ -67,17 +67,23 @@
   },
   "filters": {
     "title": "التصفية",
+    "clearAll": "مسح الكل",
     "category": "الفئة",
+    "change": "تغيير",
     "location": "الموقع",
+    "price": "السعر",
     "priceRange": "نطاق السعر",
     "priceMin": "الحد الأدنى",
     "priceMax": "الحد الأقصى",
     "condition": "الحالة",
+    "any": "أي",
     "kilometers": "الكيلومترات",
     "year": "السنة",
     "brand": "العلامة التجارية",
     "color": "اللون",
-    "searchText": "كلمة البحث"
+    "searchText": "كلمة البحث",
+    "seeResults": "عرض النتائج",
+    "showVerifiedFirst": "عرض الحسابات الموثقة أولاً"
   },
   "account": {
     "name": "محمد قاسم",

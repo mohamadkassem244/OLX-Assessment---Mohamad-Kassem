@@ -62,7 +62,7 @@ function findCategory(categories: Category[], externalID: string): Category | un
 }
 
 export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({ navigation, route }) => {
-  const { parentId, title } = route.params ?? {};
+  const { parentId, title, selectMode } = route.params ?? {};
   const { i18n, t } = useTranslation();
   const language = i18n.language === 'ar' ? 'ar' : 'en';
   const insets = useSafeAreaInsets();
@@ -83,20 +83,28 @@ export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({ navigation, 
       if (cat.children && cat.children.length > 0) {
         // Drill down into subcategories
         const catName = language === 'ar' ? cat.name : cat.name_l1;
-        navigation.push('Categories', { parentId: cat.externalID, title: catName });
+        navigation.push('Categories', { parentId: cat.externalID, title: catName, selectMode });
+      } else if (selectMode) {
+        // Select mode — set category and go back to Filters
+        setCategoryId(cat.externalID);
+        navigation.navigate('Filters');
       } else {
         // Leaf category — go to search results
         setCategoryId(cat.externalID);
         navigation.navigate('SearchResults', { categoryId: cat.externalID });
       }
     },
-    [language, navigation, setCategoryId],
+    [language, navigation, setCategoryId, selectMode],
   );
 
   const handleSeeAll = useCallback(() => {
     if (parentId) {
       setCategoryId(parentId);
-      navigation.navigate('SearchResults', { categoryId: parentId });
+      if (selectMode) {
+        navigation.navigate('Filters');
+      } else {
+        navigation.navigate('SearchResults', { categoryId: parentId });
+      }
     }
   }, [parentId, setCategoryId, navigation]);
 

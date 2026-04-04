@@ -446,7 +446,7 @@ const styles = StyleSheet.create({
   seeAllText: {
     fontSize: 15,
     fontFamily: 'Geomanist-Regular',
-    color: '#E5533D',
+    color: '#4ca4ab',
   },
   sectionHeader: {
     backgroundColor: '#f2f4f5',
