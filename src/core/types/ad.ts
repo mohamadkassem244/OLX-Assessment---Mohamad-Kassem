@@ -1,8 +1,7 @@
 export interface AdImage {
   id: number;
+  externalID: string;
   url: string;
-  width: number;
-  height: number;
 }
 
 export interface Price {
@@ -16,7 +15,6 @@ export interface AdLocation {
   name_l1: string;
   externalID: string;
   level: number;
-  parent?: AdLocation;
 }
 
 export interface AdCategory {
@@ -44,7 +42,6 @@ export interface Ad {
   fields: Record<string, string | number>;
   timestamp: string;
   product?: 'elite' | 'featured' | 'standard';
-  user?: AdUser;
 }
 
 export interface SearchResponse {

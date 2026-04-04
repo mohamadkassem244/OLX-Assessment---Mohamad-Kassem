@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useState, useCallback, useMemo, useRef } from 'react';
 import {
   View,
   FlatList,
@@ -68,6 +68,7 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
   const setLocationId = useFilterStore((s) => s.setLocationId);
   const [searchText, setSearchText] = useState('');
   const [isInputFocused, setIsInputFocused] = useState(false);
+  const searchInputRef = useRef<TextInput>(null);
 
   // In-place navigation state
   const [currentParentID, setCurrentParentID] = useState<string | undefined>(
@@ -207,12 +208,6 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
     if (isSearching || isSubLevel) return null;
     return (
       <View>
-        {/* Use current location */}
-        <TouchableOpacity style={styles.actionRow} activeOpacity={0.6}>
-          <CurrentLocationIcon />
-          <Text style={styles.actionTextRed}>Use current location</Text>
-        </TouchableOpacity>
-
         {/* See all in Lebanon */}
         <TouchableOpacity
           style={styles.actionRow}
@@ -249,6 +244,7 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
         <View style={styles.searchBar}>
           <SearchIcon />
           <TextInput
+            ref={searchInputRef}
             style={styles.searchInput}
             placeholder="Search area, city or country"
             placeholderTextColor={colors.textTertiary}
@@ -256,6 +252,7 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
             onChangeText={setSearchText}
             onFocus={() => setIsInputFocused(true)}
             onBlur={() => setIsInputFocused(false)}
+            autoFocus
             autoCorrect={false}
             autoCapitalize="none"
           />
@@ -266,6 +263,14 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
           </TouchableOpacity>
         )}
       </View>
+
+      {/* Sticky: Use current location */}
+      {!isSearching && !isSubLevel && (
+        <TouchableOpacity style={styles.currentLocationRow} activeOpacity={0.6}>
+          <CurrentLocationIcon />
+          <Text style={styles.currentLocationText}>Use current location</Text>
+        </TouchableOpacity>
+      )}
 
       {/* Content */}
       {isLoading ? (
@@ -279,7 +284,6 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
           renderItem={renderItem}
           ListHeaderComponent={ListHeader}
           contentContainerStyle={styles.list}
-          ItemSeparatorComponent={() => <View style={styles.separator} />}
           keyboardShouldPersistTaps="handled"
         />
       )}
@@ -347,17 +351,27 @@ const styles = StyleSheet.create({
     fontFamily: 'Geomanist-Regular',
     color: colors.textSecondary,
   },
+  currentLocationRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: spacing.lg,
+    paddingVertical: 14,
+    gap: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: colors.border,
+    backgroundColor: colors.white,
+  },
+  currentLocationText: {
+    fontSize: 17,
+    fontFamily: 'Geomanist-Bold',
+    color: '#E5533D',
+  },
   actionRow: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: spacing.lg,
     paddingVertical: 14,
     gap: 12,
-  },
-  actionTextRed: {
-    fontSize: 15,
-    fontFamily: 'Geomanist-Regular',
-    color: '#E5533D',
   },
   seeAllText: {
     fontSize: 15,
@@ -392,11 +406,6 @@ const styles = StyleSheet.create({
   },
   chevron: {
     marginLeft: spacing.sm,
-  },
-  separator: {
-    height: StyleSheet.hairlineWidth,
-    backgroundColor: colors.border,
-    marginLeft: spacing.lg,
   },
   loadingContainer: {
     flex: 1,

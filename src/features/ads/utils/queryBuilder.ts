@@ -16,12 +16,12 @@ interface QueryBuilderResult {
 function buildSort(sortBy: FilterState['sortBy']): Record<string, unknown>[] {
   switch (sortBy) {
     case 'price_asc':
-      return [{ 'price.value.raw': { order: 'asc' } }];
+      return [{ 'extraFields.price': { order: 'asc' } }];
     case 'price_desc':
-      return [{ 'price.value.raw': { order: 'desc' } }];
+      return [{ 'extraFields.price': { order: 'desc' } }];
     case 'newest':
     default:
-      return [{ created_at_first: { order: 'desc' } }, { id: { order: 'desc' } }];
+      return [{ timestamp: { order: 'desc' } }, { id: { order: 'desc' } }];
   }
 }
 
@@ -76,18 +76,18 @@ export function buildSearchQuery(
 
   // Condition (new=1, used=2)
   if (filters.condition !== 'all') {
-    const conditionValue = filters.condition === 'new' ? 1 : 2;
-    filter.push({ term: { new_used: conditionValue } });
+    const conditionValue = filters.condition === 'new' ? '1' : '2';
+    filter.push({ term: { 'extraFields.condition': conditionValue } });
   }
 
   // Price range
-  addRangeFilter(filter, 'price.value.raw', filters.priceMin, filters.priceMax);
+  addRangeFilter(filter, 'extraFields.price', filters.priceMin, filters.priceMax);
 
-  // Kilometers range
-  addRangeFilter(filter, 'km', filters.kmMin, filters.kmMax);
+  // Kilometers range (vehicles)
+  addRangeFilter(filter, 'extraFields.km', filters.kmMin, filters.kmMax);
 
-  // Year range
-  addRangeFilter(filter, 'year', filters.yearMin, filters.yearMax);
+  // Year range (vehicles)
+  addRangeFilter(filter, 'extraFields.year', filters.yearMin, filters.yearMax);
 
   // Dynamic fields
   for (const [fieldName, value] of Object.entries(filters.dynamicFields)) {
@@ -125,13 +125,21 @@ export function buildSearchQuery(
       'description',
       'description_l1',
       'price',
-      'images',
+      'photos',
+      'coverPhoto',
       'location',
+      'location.lvl0',
+      'location.lvl1',
+      'location.lvl2',
       'category',
-      'fields',
-      'created_at_first',
-      'product_type',
-      'user',
+      'category.lvl0',
+      'category.lvl1',
+      'extraFields',
+      'createdAt',
+      'timestamp',
+      'product',
+      'state',
+      'userExternalID',
     ],
   };
 

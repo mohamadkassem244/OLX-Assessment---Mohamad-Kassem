@@ -13,7 +13,9 @@ interface AdCardProps {
 
 function formatTimeAgo(timestamp: string): string {
   const now = Date.now();
-  const then = new Date(timestamp).getTime();
+  // ES returns Unix seconds as a number string, Date constructor handles ISO strings
+  const parsed = Number(timestamp);
+  const then = isNaN(parsed) ? new Date(timestamp).getTime() : parsed * 1000;
   const diffMs = now - then;
   const diffMin = Math.floor(diffMs / 60000);
 
