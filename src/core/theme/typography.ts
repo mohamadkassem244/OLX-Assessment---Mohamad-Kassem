@@ -1,10 +1,7 @@
-import { Platform, TextStyle } from 'react-native';
+import { TextStyle } from 'react-native';
 
-const fontFamily = Platform.select({
-  ios: 'System',
-  android: 'Roboto',
-  default: 'System',
-});
+const fontFamily = 'Geomanist-Regular';
+const fontFamilyBold = 'Geomanist-Bold';
 
 export const fontSize = {
   xs: 10,
@@ -35,13 +32,13 @@ export const lineHeight = {
 
 export const textVariants = {
   heading: {
-    fontFamily,
+    fontFamily: fontFamilyBold,
     fontSize: fontSize.xxl,
     fontWeight: fontWeight.bold,
     lineHeight: lineHeight.xxl,
   },
   subheading: {
-    fontFamily,
+    fontFamily: fontFamilyBold,
     fontSize: fontSize.xl,
     fontWeight: fontWeight.semibold,
     lineHeight: lineHeight.xl,
@@ -53,7 +50,7 @@ export const textVariants = {
     lineHeight: lineHeight.md,
   },
   bodyBold: {
-    fontFamily,
+    fontFamily: fontFamilyBold,
     fontSize: fontSize.md,
     fontWeight: fontWeight.semibold,
     lineHeight: lineHeight.md,
@@ -65,13 +62,13 @@ export const textVariants = {
     lineHeight: lineHeight.sm,
   },
   captionBold: {
-    fontFamily,
+    fontFamily: fontFamilyBold,
     fontSize: fontSize.sm,
     fontWeight: fontWeight.semibold,
     lineHeight: lineHeight.sm,
   },
   price: {
-    fontFamily,
+    fontFamily: fontFamilyBold,
     fontSize: fontSize.lg,
     fontWeight: fontWeight.bold,
     lineHeight: lineHeight.lg,
