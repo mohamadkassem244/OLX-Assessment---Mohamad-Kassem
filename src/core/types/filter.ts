@@ -4,6 +4,7 @@ export type SortOption = 'newest' | 'price_asc' | 'price_desc';
 export interface FilterState {
   categoryId: string | null;
   locationId: string | null;
+  locationName: string | null;
   searchText: string;
   condition: Condition;
   priceMin: number | null;
@@ -21,6 +22,7 @@ export interface FilterState {
 export const DEFAULT_FILTER_STATE: FilterState = {
   categoryId: null,
   locationId: null,
+  locationName: null,
   searchText: '',
   condition: 'all',
   priceMin: null,

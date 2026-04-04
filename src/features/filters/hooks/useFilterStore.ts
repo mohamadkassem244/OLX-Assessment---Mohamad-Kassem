@@ -4,7 +4,7 @@ import { DEFAULT_FILTER_STATE } from '@core/types';
 
 interface FilterActions {
   setCategoryId: (categoryId: string | null) => void;
-  setLocationId: (locationId: string | null) => void;
+  setLocationId: (locationId: string | null, locationName?: string | null) => void;
   setSearchText: (searchText: string) => void;
   setCondition: (condition: Condition) => void;
   setPriceRange: (min: number | null, max: number | null) => void;
@@ -26,8 +26,8 @@ export const useFilterStore = create<FilterStore>((set) => ({
   setCategoryId: (categoryId) =>
     set({ categoryId, page: 0, dynamicFields: {} }),
 
-  setLocationId: (locationId) =>
-    set({ locationId, page: 0 }),
+  setLocationId: (locationId, locationName) =>
+    set({ locationId, locationName: locationName ?? null, page: 0 }),
 
   setSearchText: (searchText) =>
     set({ searchText, page: 0 }),
