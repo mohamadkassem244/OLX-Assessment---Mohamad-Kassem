@@ -18,11 +18,13 @@ import type { SearchScreenProps } from '@navigation/types';
 import { useDebounce } from '@shared/hooks/useDebounce';
 import Svg, { Path } from 'react-native-svg';
 
-const CloseIcon: React.FC = () => (
-  <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
+const BackArrow: React.FC = () => (
+  <Svg width={11} height={20} viewBox="0 0 11 20" fill="none">
     <Path
-      d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+      d="M9.5 0L8.2 1.3 0 9.3v1.4l8.2 8L9.5 20H11v-1.4l-1.3-1.3L2.2 10l7.5-7.3L11 1.4V0H9.5z"
       fill={colors.textPrimary}
+      fillRule="evenodd"
+      clipRule="evenodd"
     />
   </Svg>
 );
@@ -36,23 +38,26 @@ const SearchIcon: React.FC = () => (
   </Svg>
 );
 
-const TrendingIcon: React.FC = () => (
-  <Svg width={18} height={18} viewBox="0 0 24 24" fill="none">
-    <Path
-      d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"
-      fill={colors.textTertiary}
-    />
-  </Svg>
-);
-
-const CategoryIcon: React.FC = () => (
-  <Svg width={16} height={16} viewBox="0 0 24 24" fill="none">
-    <Path
-      d="M10 3H4a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V4a1 1 0 00-1-1zm10 0h-6a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V4a1 1 0 00-1-1zM10 13H4a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1v-6a1 1 0 00-1-1zm10 0h-6a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1v-6a1 1 0 00-1-1z"
-      fill={colors.textTertiary}
-    />
-  </Svg>
-);
+/** Renders text with the matching portion bolded */
+const HighlightedText: React.FC<{ text: string; highlight: string }> = ({ text, highlight }) => {
+  if (!highlight.trim()) {
+    return <Text style={styles.itemText}>{text}</Text>;
+  }
+  const idx = text.toLowerCase().indexOf(highlight.toLowerCase());
+  if (idx === -1) {
+    return <Text style={styles.itemText}>{text}</Text>;
+  }
+  const before = text.slice(0, idx);
+  const match = text.slice(idx, idx + highlight.length);
+  const after = text.slice(idx + highlight.length);
+  return (
+    <Text style={styles.itemText}>
+      {before}
+      <Text style={styles.itemTextBold}>{match}</Text>
+      {after}
+    </Text>
+  );
+};
 
 type SuggestionItem =
   | { type: 'header'; key: string; title: string }
@@ -76,19 +81,19 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({ navigation }) => {
   const listData: SuggestionItem[] = [];
 
   if (data) {
-    // Hits with categories (query + category)
-    if (data.hits.length > 0) {
-      for (const hit of data.hits) {
-        listData.push({ type: 'hit', key: `hit-${hit.id}`, data: hit });
-      }
+    const hasResults = data.hits.length > 0 || data.suggestions.length > 0;
+    if (hasResults) {
+      listData.push({ type: 'header', key: 'header-suggestions', title: 'SUGGESTED SEARCHES' });
     }
 
-    // Suggestions (completion/fuzzy)
-    if (data.suggestions.length > 0) {
-      listData.push({ type: 'header', key: 'header-suggestions', title: 'Suggested searches' });
-      for (const sug of data.suggestions) {
-        listData.push({ type: 'suggestion', key: `sug-${sug.id}`, data: sug });
-      }
+    // Hits with categories first (query in Category)
+    for (const hit of data.hits) {
+      listData.push({ type: 'hit', key: `hit-${hit.id}`, data: hit });
+    }
+
+    // Then suggestions (completion/fuzzy)
+    for (const sug of data.suggestions) {
+      listData.push({ type: 'suggestion', key: `sug-${sug.id}`, data: sug });
     }
   }
 
@@ -99,7 +104,6 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({ navigation }) => {
         setCategoryId(hit.category.externalID);
       }
       navigation.goBack();
-      // After going back, navigate to SearchResults from HomeStack
     },
     [setSearchText, setCategoryId, navigation],
   );
@@ -124,6 +128,8 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({ navigation }) => {
     setInputText('');
   }, []);
 
+  const currentQuery = inputText.trim();
+
   const renderItem = useCallback(
     ({ item }: { item: SuggestionItem }) => {
       if (item.type === 'header') {
@@ -142,28 +148,13 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({ navigation }) => {
 
         return (
           <TouchableOpacity
-            style={styles.resultRow}
+            style={styles.itemRow}
             onPress={() => handleHitPress(hit)}
             activeOpacity={0.6}>
-            <View style={styles.resultIcon}>
-              <SearchIcon />
-            </View>
-            <View style={styles.resultContent}>
-              <Text style={styles.resultQuery} numberOfLines={1}>
-                {hit.query}
-              </Text>
-              {categoryName ? (
-                <View style={styles.categoryRow}>
-                  <CategoryIcon />
-                  <Text style={styles.categoryText} numberOfLines={1}>
-                    {categoryName}
-                  </Text>
-                  <Text style={styles.adCountText}>
-                    {hit.adCount.toLocaleString()} ads
-                  </Text>
-                </View>
-              ) : null}
-            </View>
+            <Text style={styles.itemText} numberOfLines={1}>
+              <Text style={styles.itemTextBold}>{hit.query}</Text>
+              {categoryName ? ` in ${categoryName}` : ''}
+            </Text>
           </TouchableOpacity>
         );
       }
@@ -172,19 +163,14 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({ navigation }) => {
       const sug = item.data;
       return (
         <TouchableOpacity
-          style={styles.resultRow}
+          style={styles.itemRow}
           onPress={() => handleSuggestionPress(sug)}
           activeOpacity={0.6}>
-          <View style={styles.resultIcon}>
-            <TrendingIcon />
-          </View>
-          <Text style={styles.suggestionText} numberOfLines={1}>
-            {sug.text}
-          </Text>
+          <HighlightedText text={sug.text} highlight={currentQuery} />
         </TouchableOpacity>
       );
     },
-    [language, handleHitPress, handleSuggestionPress],
+    [language, handleHitPress, handleSuggestionPress, currentQuery],
   );
 
   return (
@@ -195,14 +181,14 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({ navigation }) => {
           onPress={() => navigation.goBack()}
           style={styles.headerButton}
           activeOpacity={0.7}>
-          <CloseIcon />
+          <BackArrow />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Search</Text>
+        <Text style={styles.headerTitle}>Quick Filters</Text>
       </View>
 
       {/* Search bar */}
       <View style={styles.searchContainer}>
-        <View style={styles.searchBar}>
+        <View style={[styles.searchBar, isInputFocused && styles.searchBarFocused]}>
           <SearchIcon />
           <TextInput
             ref={searchInputRef}
@@ -276,19 +262,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
   },
   searchBar: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.background,
+    backgroundColor: colors.white,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: colors.border,
     paddingHorizontal: spacing.md,
     height: 44,
+  },
+  searchBarFocused: {
+    borderColor: '#59c0bf',
+    borderWidth: 2,
   },
   searchInput: {
     flex: 1,
@@ -303,8 +291,8 @@ const styles = StyleSheet.create({
   },
   clearText: {
     fontSize: 15,
-    fontFamily: 'Geomanist-Regular',
-    color: colors.textSecondary,
+    fontFamily: 'Geomanist-Bold',
+    color: colors.textPrimary,
   },
   loadingRow: {
     paddingVertical: spacing.md,
@@ -316,53 +304,28 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   sectionHeaderText: {
-    fontSize: 14,
+    fontSize: 13,
     fontFamily: 'Geomanist-Bold',
     color: colors.textPrimary,
+    letterSpacing: 0.5,
   },
   list: {
     paddingBottom: 20,
   },
-  resultRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  itemRow: {
     paddingHorizontal: spacing.lg,
     paddingVertical: 14,
-    gap: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: colors.border,
   },
-  resultIcon: {
-    width: 24,
-    alignItems: 'center',
-  },
-  resultContent: {
-    flex: 1,
-  },
-  resultQuery: {
+  itemText: {
     fontSize: 15,
     fontFamily: 'Geomanist-Regular',
     color: colors.textPrimary,
   },
-  categoryRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 3,
-    gap: 6,
-  },
-  categoryText: {
-    flex: 1,
-    fontSize: 13,
-    fontFamily: 'Geomanist-Regular',
-    color: colors.textSecondary,
-  },
-  adCountText: {
-    fontSize: 12,
-    fontFamily: 'Geomanist-Regular',
-    color: colors.textTertiary,
-  },
-  suggestionText: {
-    flex: 1,
+  itemTextBold: {
     fontSize: 15,
-    fontFamily: 'Geomanist-Regular',
+    fontFamily: 'Geomanist-Bold',
     color: colors.textPrimary,
   },
 });

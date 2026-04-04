@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useRef } from 'react';
-import { ScrollView, RefreshControl } from 'react-native';
+import { View, ScrollView, RefreshControl } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
@@ -103,12 +103,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
   }, [navigation]);
 
   return (
-    <ScrollView
-      style={[styles.container, { paddingTop: insets.top }]}
-      contentContainerStyle={styles.scrollContent}
-      refreshControl={
-        <RefreshControl refreshing={isRefetching} onRefresh={() => refetch()} />
-      }>
+    <View style={[styles.outerContainer, { paddingTop: insets.top }]}>
       <HeroSection
         locationName={locationName}
         onSearchPress={handleSearchPress}
@@ -116,7 +111,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
         searchPlaceholder={t('home.searchPlaceholder')}
       />
 
-      <Carousel images={CAROUSEL_IMAGES} />
+      <ScrollView
+        style={styles.container}
+        contentContainerStyle={styles.scrollContent}
+        refreshControl={
+          <RefreshControl refreshing={isRefetching} onRefresh={() => refetch()} />
+        }>
+        <Carousel images={CAROUSEL_IMAGES} />
 
       <CategoriesSection
         categories={categories}
@@ -135,5 +136,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
         language={language}
       />
     </ScrollView>
+    </View>
   );
 };

@@ -2,6 +2,10 @@ import { StyleSheet } from 'react-native';
 import { colors, spacing } from '@core/theme';
 
 export const styles = StyleSheet.create({
+  outerContainer: {
+    flex: 1,
+    backgroundColor: colors.white,
+  },
   container: {
     flex: 1,
     backgroundColor: colors.background,
