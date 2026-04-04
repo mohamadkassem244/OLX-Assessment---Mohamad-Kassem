@@ -27,7 +27,7 @@ export const RangeRenderer: React.FC<FilterFieldRendererProps> = ({
   return (
     <View style={rangeStyles.container}>
       <Text variant="bodyBold" style={rangeStyles.label}>
-        {language === 'ar' ? field.name_l1 : field.name}
+        {language === 'ar' ? field.name : field.name_l1}
       </Text>
       <View style={rangeStyles.row}>
         <TextInput

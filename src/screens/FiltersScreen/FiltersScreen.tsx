@@ -55,14 +55,14 @@ export const FiltersScreen: React.FC<FiltersScreenProps> = ({ navigation }) => {
     if (!localCategoryId) return t('common.allCategories');
     const cat = categories.find((c) => c.externalID === localCategoryId);
     if (!cat) return t('common.allCategories');
-    return language === 'ar' ? cat.name_l1 : cat.name;
+    return language === 'ar' ? cat.name : cat.name_l1;
   }, [localCategoryId, categories, language, t]);
 
   const selectedLocationName = useMemo(() => {
     if (!localLocationId) return t('common.allLocations');
     const loc = locations.find((l) => l.externalID === localLocationId);
     if (!loc) return t('common.allLocations');
-    return language === 'ar' ? loc.name_l1 : loc.name;
+    return language === 'ar' ? loc.name : loc.name_l1;
   }, [localLocationId, locations, language, t]);
 
   const handleApply = useCallback(() => {
@@ -159,7 +159,7 @@ export const FiltersScreen: React.FC<FiltersScreenProps> = ({ navigation }) => {
                     setShowCategoryPicker(false);
                   }}>
                   <Text variant="body">
-                    {language === 'ar' ? cat.name_l1 : cat.name}
+                    {language === 'ar' ? cat.name : cat.name_l1}
                   </Text>
                 </TouchableOpacity>
               ))}
@@ -201,7 +201,7 @@ export const FiltersScreen: React.FC<FiltersScreenProps> = ({ navigation }) => {
                     setShowLocationPicker(false);
                   }}>
                   <Text variant="body">
-                    {language === 'ar' ? loc.name_l1 : loc.name}
+                    {language === 'ar' ? loc.name : loc.name_l1}
                   </Text>
                 </TouchableOpacity>
               ))}

@@ -34,7 +34,7 @@ export const CategoriesSection: React.FC<CategoriesSectionProps> = ({
         renderItem={({ item }) => (
           <CategoryIcon
             externalID={item.externalID}
-            name={language === 'ar' ? item.name_l1 : item.name}
+            name={language === 'ar' ? item.name : item.name_l1}
             onPress={() => onCategoryPress(item)}
           />
         )}

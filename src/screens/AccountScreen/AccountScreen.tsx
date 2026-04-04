@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   Image,
+  I18nManager,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '@shared/components/base';
@@ -15,9 +16,11 @@ import Svg, { Path } from 'react-native-svg';
 
 // Icons as simple SVG components
 const ChevronRight: React.FC = () => (
-  <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
-    <Path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill={colors.textTertiary} />
-  </Svg>
+  <View style={{ transform: [{ scaleX: I18nManager.isRTL ? -1 : 1 }] }}>
+    <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
+      <Path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill={colors.textTertiary} />
+    </Svg>
+  </View>
 );
 
 const HeartIcon: React.FC = () => (

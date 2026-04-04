@@ -15,7 +15,7 @@ export const EnumRenderer: React.FC<FilterFieldRendererProps> = ({
   return (
     <View style={enumStyles.container}>
       <Text variant="bodyBold" style={enumStyles.label}>
-        {language === 'ar' ? field.name_l1 : field.name}
+        {language === 'ar' ? field.name : field.name_l1}
       </Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
         {field.choices?.map((choice) => {
@@ -28,7 +28,7 @@ export const EnumRenderer: React.FC<FilterFieldRendererProps> = ({
               <Text
                 variant="caption"
                 color={isSelected ? colors.primary : colors.textSecondary}>
-                {language === 'ar' ? choice.label_l1 : choice.label}
+                {language === 'ar' ? choice.label : choice.label_l1}
               </Text>
             </TouchableOpacity>
           );

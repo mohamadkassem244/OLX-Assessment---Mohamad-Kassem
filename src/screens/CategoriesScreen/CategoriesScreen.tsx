@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   Image,
   StyleSheet,
+  I18nManager,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -33,15 +34,19 @@ const CATEGORY_IMAGES: Record<string, string> = {
 };
 
 const ChevronRight: React.FC = () => (
-  <Svg width={16} height={16} viewBox="0 0 24 24" fill="none">
-    <Path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill={colors.textTertiary} />
-  </Svg>
+  <View style={{ transform: [{ scaleX: I18nManager.isRTL ? -1 : 1 }] }}>
+    <Svg width={16} height={16} viewBox="0 0 24 24" fill="none">
+      <Path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill={colors.textTertiary} />
+    </Svg>
+  </View>
 );
 
 const BackArrow: React.FC = () => (
-  <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
-    <Path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill={colors.textPrimary} />
-  </Svg>
+  <View style={{ transform: [{ scaleX: I18nManager.isRTL ? -1 : 1 }] }}>
+    <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
+      <Path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill={colors.textPrimary} />
+    </Svg>
+  </View>
 );
 
 // Recursively find a category by externalID
@@ -77,7 +82,7 @@ export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({ navigation, 
     (cat: Category) => {
       if (cat.children && cat.children.length > 0) {
         // Drill down into subcategories
-        const catName = language === 'ar' ? cat.name_l1 : cat.name;
+        const catName = language === 'ar' ? cat.name : cat.name_l1;
         navigation.push('Categories', { parentId: cat.externalID, title: catName });
       } else {
         // Leaf category — go to search results
@@ -99,7 +104,7 @@ export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({ navigation, 
 
   const renderItem = useCallback(
     ({ item }: { item: Category }) => {
-      const catName = language === 'ar' ? item.name_l1 : item.name;
+      const catName = language === 'ar' ? item.name : item.name_l1;
       const hasChildren = item.children && item.children.length > 0;
       const imageUrl = CATEGORY_IMAGES[item.externalID];
 

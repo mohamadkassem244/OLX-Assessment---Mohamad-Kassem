@@ -32,8 +32,14 @@ function formatTimeAgo(timestamp: string, t: (key: string, opts?: any) => string
 
 const AdCardComponent: React.FC<AdCardProps> = ({ ad, onPress, language = 'en' }) => {
   const { t } = useTranslation();
-  const locationName = language === 'ar' ? ad.location.name_l1 : ad.location.name;
+  const locationName = language === 'ar' ? ad.location.name : ad.location.name_l1;
   const hasImage = ad.images.length > 0;
+
+  const priceDisplay = ad.price.displayValue === 'Free'
+    ? t('price.free')
+    : ad.price.value > 0
+      ? `${t('price.currency')} ${ad.price.value.toLocaleString()}`
+      : t('price.askForPrice');
 
   return (
     <TouchableOpacity style={styles.container} onPress={() => onPress(ad)} activeOpacity={0.85}>
@@ -69,7 +75,7 @@ const AdCardComponent: React.FC<AdCardProps> = ({ ad, onPress, language = 'en' }
 
       <View style={styles.content}>
         <Text variant="price" color={colors.priceRed} numberOfLines={1} style={styles.price}>
-          {ad.price.displayValue}
+          {priceDisplay}
         </Text>
 
         <Text variant="body" numberOfLines={2} style={styles.title}>

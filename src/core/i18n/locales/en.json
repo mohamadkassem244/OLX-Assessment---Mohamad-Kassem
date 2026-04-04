@@ -22,6 +22,11 @@
     "seeAll": "See all",
     "km": "km"
   },
+  "price": {
+    "free": "Free",
+    "askForPrice": "Ask for price",
+    "currency": "USD"
+  },
   "home": {
     "title": "OLX Lebanon",
     "searchPlaceholder": "Find Cars, Mobile Phones and more...",
@@ -104,7 +109,7 @@
     "home": "Home",
     "myAds": "My Ads",
     "sell": "Sell",
-    "chat": "Chat",
-    "account": "My Account"
+    "chat": "Chats",
+    "account": "Account"
   }
 }

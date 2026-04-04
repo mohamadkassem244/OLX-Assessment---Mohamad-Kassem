@@ -6,6 +6,7 @@ import {
   TextInput,
   StyleSheet,
   ActivityIndicator,
+  I18nManager,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -19,9 +20,11 @@ import type { LocationsScreenProps } from '@navigation/types';
 import Svg, { Path, Circle } from 'react-native-svg';
 
 const ChevronRight: React.FC = () => (
-  <Svg width={16} height={16} viewBox="0 0 24 24" fill="none">
-    <Path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill={colors.textTertiary} />
-  </Svg>
+  <View style={{ transform: [{ scaleX: I18nManager.isRTL ? -1 : 1 }] }}>
+    <Svg width={16} height={16} viewBox="0 0 24 24" fill="none">
+      <Path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill={colors.textTertiary} />
+    </Svg>
+  </View>
 );
 
 const CloseIcon: React.FC = () => (
@@ -51,14 +54,16 @@ const CurrentLocationIcon: React.FC = () => (
 );
 
 const BackArrow: React.FC = () => (
-  <Svg width={11} height={20} viewBox="0 0 11 20" fill="none">
-    <Path
-      d="M9.5 0L8.2 1.3 0 9.3v1.4l8.2 8L9.5 20H11v-1.4l-1.3-1.3L2.2 10l7.5-7.3L11 1.4V0H9.5z"
-      fill={colors.textPrimary}
-      fillRule="evenodd"
-      clipRule="evenodd"
-    />
-  </Svg>
+  <View style={{ transform: [{ scaleX: I18nManager.isRTL ? -1 : 1 }] }}>
+    <Svg width={11} height={20} viewBox="0 0 11 20" fill="none">
+      <Path
+        d="M9.5 0L8.2 1.3 0 9.3v1.4l8.2 8L9.5 20H11v-1.4l-1.3-1.3L2.2 10l7.5-7.3L11 1.4V0H9.5z"
+        fill={colors.textPrimary}
+        fillRule="evenodd"
+        clipRule="evenodd"
+      />
+    </Svg>
+  </View>
 );
 
 export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, route }) => {
@@ -111,7 +116,7 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
 
   const handleLocationSelect = useCallback(
     (location: Location) => {
-      const locName = language === 'ar' ? location.name_l1 : location.name;
+      const locName = language === 'ar' ? location.name : location.name_l1;
       setLocationId(location.externalID, locName);
       navigation.goBack();
     },
@@ -120,7 +125,7 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
 
   const handleRegionDrillDown = useCallback(
     (location: Location) => {
-      const locName = language === 'ar' ? location.name_l1 : location.name;
+      const locName = language === 'ar' ? location.name : location.name_l1;
       setNavHistory((prev) => [
         ...prev,
         { parentID: currentParentID, parentName: currentParentName },
@@ -167,7 +172,7 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
 
   const getLocationLabel = useCallback(
     (location: Location) => {
-      const name = language === 'ar' ? location.name_l1 : location.name;
+      const name = language === 'ar' ? location.name : location.name_l1;
       if (isSearching && location.hierarchy?.length > 0) {
         const parentHierarchy = location.hierarchy[location.hierarchy.length - 1];
         return `${name}, ${parentHierarchy?.name ?? t('locations.lebanon')}`;

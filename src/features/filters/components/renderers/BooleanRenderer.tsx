@@ -15,7 +15,7 @@ export const BooleanRenderer: React.FC<FilterFieldRendererProps> = ({
   return (
     <View style={boolStyles.container}>
       <Text variant="bodyBold" style={boolStyles.label}>
-        {language === 'ar' ? field.name_l1 : field.name}
+        {language === 'ar' ? field.name : field.name_l1}
       </Text>
       <TouchableOpacity
         style={[boolStyles.toggle, isChecked && boolStyles.toggleActive]}

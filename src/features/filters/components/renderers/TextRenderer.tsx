@@ -15,10 +15,10 @@ export const TextRenderer: React.FC<FilterFieldRendererProps> = ({
   return (
     <View style={textStyles.container}>
       <Input
-        label={language === 'ar' ? field.name_l1 : field.name}
+        label={language === 'ar' ? field.name : field.name_l1}
         value={textValue}
         onChangeText={(text) => onChange(text)}
-        placeholder={language === 'ar' ? field.name_l1 : field.name}
+        placeholder={language === 'ar' ? field.name : field.name_l1}
       />
     </View>
   );
