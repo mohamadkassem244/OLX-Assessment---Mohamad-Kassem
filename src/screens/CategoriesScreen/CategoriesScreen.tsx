@@ -148,7 +148,6 @@ export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({ navigation, 
         <Text style={styles.headerTitle} numberOfLines={1}>
           {screenTitle}
         </Text>
-        <View style={styles.backButton} />
       </View>
 
       <FlatList
@@ -187,7 +186,6 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontFamily: 'Geomanist-Bold',
     color: colors.textPrimary,
-    textAlign: 'center',
   },
   list: {
     paddingVertical: spacing.xs,
