@@ -62,7 +62,7 @@ const BackArrow: React.FC = () => (
 );
 
 export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, route }) => {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const language = (i18n.language === 'ar' ? 'ar' : 'en') as 'en' | 'ar';
   const insets = useSafeAreaInsets();
   const setLocationId = useFilterStore((s) => s.setLocationId);
@@ -157,9 +157,9 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
   );
 
   const handleSeeAllLebanon = useCallback(() => {
-    setLocationId('0-1', 'Lebanon');
+    setLocationId('0-1', t('locations.lebanon'));
     navigation.goBack();
-  }, [setLocationId, navigation]);
+  }, [setLocationId, navigation, t]);
 
   const handleClear = useCallback(() => {
     setSearchText('');
@@ -170,14 +170,14 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
       const name = language === 'ar' ? location.name_l1 : location.name;
       if (isSearching && location.hierarchy?.length > 0) {
         const parentHierarchy = location.hierarchy[location.hierarchy.length - 1];
-        return `${name}, ${parentHierarchy?.name ?? 'Lebanon'}`;
+        return `${name}, ${parentHierarchy?.name ?? t('locations.lebanon')}`;
       }
       if (!isSubLevel) {
-        return `${name}, Lebanon`;
+        return `${name}, ${t('locations.lebanon')}`;
       }
       return name;
     },
-    [language, isSearching, isSubLevel],
+    [language, isSearching, isSubLevel, t],
   );
 
   const renderItem = useCallback(
@@ -213,12 +213,12 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
           style={styles.actionRow}
           onPress={handleSeeAllLebanon}
           activeOpacity={0.6}>
-          <Text style={styles.seeAllText}>See all in Lebanon</Text>
+          <Text style={styles.seeAllText}>{t('locations.seeAllInLebanon')}</Text>
         </TouchableOpacity>
 
         {/* Choose region header */}
         <View style={styles.sectionHeader}>
-          <Text style={styles.sectionHeaderText}>Choose region</Text>
+          <Text style={styles.sectionHeaderText}>{t('locations.chooseRegion')}</Text>
         </View>
       </View>
     );
@@ -235,7 +235,7 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
           {isSubLevel ? <BackArrow /> : <CloseIcon />}
         </TouchableOpacity>
         <Text style={styles.headerTitle} numberOfLines={1}>
-          {isSubLevel ? currentParentName : 'Locations'}
+          {isSubLevel ? currentParentName : t('locations.title')}
         </Text>
       </View>
 
@@ -246,7 +246,7 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
           <TextInput
             ref={searchInputRef}
             style={styles.searchInput}
-            placeholder="Search area, city or country"
+            placeholder={t('locations.searchPlaceholder')}
             placeholderTextColor={colors.textTertiary}
             value={searchText}
             onChangeText={setSearchText}
@@ -259,7 +259,7 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
         </View>
         {(isInputFocused || searchText.length > 0) && (
           <TouchableOpacity onPress={handleClear} style={styles.clearButton} activeOpacity={0.7}>
-            <Text style={styles.clearText}>Clear</Text>
+            <Text style={styles.clearText}>{t('common.clear')}</Text>
           </TouchableOpacity>
         )}
       </View>
@@ -268,7 +268,7 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
       {!isSearching && !isSubLevel && (
         <TouchableOpacity style={styles.currentLocationRow} activeOpacity={0.6}>
           <CurrentLocationIcon />
-          <Text style={styles.currentLocationText}>Use current location</Text>
+          <Text style={styles.currentLocationText}>{t('locations.useCurrentLocation')}</Text>
         </TouchableOpacity>
       )}
 

@@ -65,7 +65,7 @@ type SuggestionItem =
   | { type: 'suggestion'; key: string; data: SearchSuggestionOption };
 
 export const SearchScreen: React.FC<SearchScreenProps> = ({ navigation }) => {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const language = (i18n.language === 'ar' ? 'ar' : 'en') as 'en' | 'ar';
   const insets = useSafeAreaInsets();
   const setSearchText = useFilterStore((s) => s.setSearchText);
@@ -83,7 +83,7 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({ navigation }) => {
   if (data) {
     const hasResults = data.hits.length > 0 || data.suggestions.length > 0;
     if (hasResults) {
-      listData.push({ type: 'header', key: 'header-suggestions', title: 'SUGGESTED SEARCHES' });
+      listData.push({ type: 'header', key: 'header-suggestions', title: t('search.suggestedSearches') });
     }
 
     // Hits with categories first (query in Category)
@@ -153,7 +153,7 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({ navigation }) => {
             activeOpacity={0.6}>
             <Text style={styles.itemText} numberOfLines={1}>
               <Text style={styles.itemTextBold}>{hit.query}</Text>
-              {categoryName ? ` in ${categoryName}` : ''}
+              {categoryName ? ` ${t('search.inCategory', { category: categoryName })}` : ''}
             </Text>
           </TouchableOpacity>
         );
@@ -183,7 +183,7 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({ navigation }) => {
           activeOpacity={0.7}>
           <BackArrow />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Quick Filters</Text>
+        <Text style={styles.headerTitle}>{t('search.quickFilters')}</Text>
       </View>
 
       {/* Search bar */}
@@ -193,7 +193,7 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({ navigation }) => {
           <TextInput
             ref={searchInputRef}
             style={styles.searchInput}
-            placeholder="What are you looking for?"
+            placeholder={t('search.searchPlaceholder')}
             placeholderTextColor={colors.textTertiary}
             value={inputText}
             onChangeText={setInputText}
@@ -208,7 +208,7 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({ navigation }) => {
         </View>
         {(isInputFocused || inputText.length > 0) && (
           <TouchableOpacity onPress={handleClear} style={styles.clearButton} activeOpacity={0.7}>
-            <Text style={styles.clearText}>Clear</Text>
+            <Text style={styles.clearText}>{t('common.clear')}</Text>
           </TouchableOpacity>
         )}
       </View>

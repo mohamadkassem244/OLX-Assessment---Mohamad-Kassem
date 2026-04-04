@@ -6,6 +6,7 @@
     "cancel": "إلغاء",
     "apply": "تطبيق",
     "reset": "إعادة تعيين",
+    "clear": "مسح",
     "seeResults": "عرض {{count}} نتيجة",
     "noResults": "لا توجد نتائج",
     "retry": "إعادة المحاولة",
@@ -16,7 +17,10 @@
     "sell": "بيع",
     "new": "جديد",
     "used": "مستعمل",
-    "all": "الكل"
+    "all": "الكل",
+    "comingSoon": "قريباً",
+    "seeAll": "عرض الكل",
+    "km": "كم"
   },
   "home": {
     "title": "أو إل إكس لبنان",
@@ -31,7 +35,26 @@
     "sortNewest": "الأحدث أولاً",
     "sortPriceAsc": "السعر: من الأقل للأعلى",
     "sortPriceDesc": "السعر: من الأعلى للأقل",
-    "condition": "الحالة"
+    "condition": "الحالة",
+    "quickFilters": "فلاتر سريعة",
+    "searchPlaceholder": "ما الذي تبحث عنه؟",
+    "suggestedSearches": "عمليات البحث المقترحة",
+    "inCategory": "في {{category}}"
+  },
+  "locations": {
+    "title": "المواقع",
+    "searchPlaceholder": "ابحث عن منطقة أو مدينة أو دولة",
+    "useCurrentLocation": "استخدام الموقع الحالي",
+    "seeAllInLebanon": "عرض الكل في لبنان",
+    "chooseRegion": "اختر المنطقة",
+    "lebanon": "لبنان"
+  },
+  "time": {
+    "justNow": "الآن",
+    "minutesAgo": "منذ {{count}} د",
+    "hoursAgo": "منذ {{count}} س",
+    "daysAgo": "منذ {{count}} ي",
+    "monthsAgo": "منذ {{count}} ش"
   },
   "filters": {
     "title": "التصفية",

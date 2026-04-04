@@ -22,6 +22,7 @@
     "react-native": "0.84.1",
     "react-native-gesture-handler": "^2.31.0",
     "react-native-localize": "^3.7.0",
+    "react-native-restart": "^0.0.27",
     "react-native-safe-area-context": "^5.7.0",
     "react-native-screens": "^4.24.0",
     "react-native-svg": "^15.15.4",

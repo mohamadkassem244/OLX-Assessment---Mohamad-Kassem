@@ -58,7 +58,7 @@ function findCategory(categories: Category[], externalID: string): Category | un
 
 export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({ navigation, route }) => {
   const { parentId, title } = route.params ?? {};
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   const language = i18n.language === 'ar' ? 'ar' : 'en';
   const insets = useSafeAreaInsets();
   const { data: allCategories = [] } = useCategories();
@@ -71,7 +71,7 @@ export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({ navigation, 
     return parent?.children ?? [];
   }, [allCategories, parentId]);
 
-  const screenTitle = title ?? 'All categories';
+  const screenTitle = title ?? t('common.allCategories');
 
   const handlePress = useCallback(
     (cat: Category) => {
@@ -131,7 +131,7 @@ export const CategoriesScreen: React.FC<CategoriesScreenProps> = ({ navigation, 
     if (!parentId) return null;
     return (
       <TouchableOpacity style={styles.seeAllRow} onPress={handleSeeAll} activeOpacity={0.6}>
-        <Text style={styles.seeAllText}>See all</Text>
+        <Text style={styles.seeAllText}>{t('common.seeAll')}</Text>
       </TouchableOpacity>
     );
   }, [parentId, handleSeeAll]);

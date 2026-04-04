@@ -6,6 +6,7 @@
     "cancel": "Cancel",
     "apply": "Apply",
     "reset": "Reset",
+    "clear": "Clear",
     "seeResults": "See {{count}} Results",
     "noResults": "No results found",
     "retry": "Retry",
@@ -16,7 +17,10 @@
     "sell": "SELL",
     "new": "New",
     "used": "Used",
-    "all": "All"
+    "all": "All",
+    "comingSoon": "Coming Soon",
+    "seeAll": "See all",
+    "km": "km"
   },
   "home": {
     "title": "OLX Lebanon",
@@ -31,7 +35,26 @@
     "sortNewest": "Newest First",
     "sortPriceAsc": "Price: Low to High",
     "sortPriceDesc": "Price: High to Low",
-    "condition": "Condition"
+    "condition": "Condition",
+    "quickFilters": "Quick Filters",
+    "searchPlaceholder": "What are you looking for?",
+    "suggestedSearches": "SUGGESTED SEARCHES",
+    "inCategory": "in {{category}}"
+  },
+  "locations": {
+    "title": "Locations",
+    "searchPlaceholder": "Search area, city or country",
+    "useCurrentLocation": "Use current location",
+    "seeAllInLebanon": "See all in Lebanon",
+    "chooseRegion": "Choose region",
+    "lebanon": "Lebanon"
+  },
+  "time": {
+    "justNow": "Just now",
+    "minutesAgo": "{{count}}m ago",
+    "hoursAgo": "{{count}}h ago",
+    "daysAgo": "{{count}}d ago",
+    "monthsAgo": "{{count}}mo ago"
   },
   "filters": {
     "title": "Filters",

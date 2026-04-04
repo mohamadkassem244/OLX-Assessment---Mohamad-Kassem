@@ -1,5 +1,6 @@
 import React, { memo } from 'react';
 import { View, TouchableOpacity } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { Text, CachedImage } from '@shared/components/base';
 import { colors } from '@core/theme';
 import type { Ad } from '@core/types';
@@ -11,7 +12,7 @@ interface AdCardProps {
   language?: 'en' | 'ar';
 }
 
-function formatTimeAgo(timestamp: string): string {
+function formatTimeAgo(timestamp: string, t: (key: string, opts?: any) => string): string {
   const now = Date.now();
   // ES returns Unix seconds as a number string, Date constructor handles ISO strings
   const parsed = Number(timestamp);
@@ -19,17 +20,18 @@ function formatTimeAgo(timestamp: string): string {
   const diffMs = now - then;
   const diffMin = Math.floor(diffMs / 60000);
 
-  if (diffMin < 1) return 'Just now';
-  if (diffMin < 60) return `${diffMin}m ago`;
+  if (diffMin < 1) return t('time.justNow');
+  if (diffMin < 60) return t('time.minutesAgo', { count: diffMin });
   const diffHrs = Math.floor(diffMin / 60);
-  if (diffHrs < 24) return `${diffHrs}h ago`;
+  if (diffHrs < 24) return t('time.hoursAgo', { count: diffHrs });
   const diffDays = Math.floor(diffHrs / 24);
-  if (diffDays < 30) return `${diffDays}d ago`;
+  if (diffDays < 30) return t('time.daysAgo', { count: diffDays });
   const diffMonths = Math.floor(diffDays / 30);
-  return `${diffMonths}mo ago`;
+  return t('time.monthsAgo', { count: diffMonths });
 }
 
 const AdCardComponent: React.FC<AdCardProps> = ({ ad, onPress, language = 'en' }) => {
+  const { t } = useTranslation();
   const locationName = language === 'ar' ? ad.location.name_l1 : ad.location.name;
   const hasImage = ad.images.length > 0;
 
@@ -83,7 +85,7 @@ const AdCardComponent: React.FC<AdCardProps> = ({ ad, onPress, language = 'en' }
             )}
             {ad.fields.km && (
               <Text variant="caption" color={colors.textTertiary} style={styles.metaItem}>
-                {ad.fields.km} km
+                {ad.fields.km} {t('common.km')}
               </Text>
             )}
           </View>
@@ -94,7 +96,7 @@ const AdCardComponent: React.FC<AdCardProps> = ({ ad, onPress, language = 'en' }
             {locationName}
           </Text>
           <Text variant="caption" color={colors.textTertiary}>
-            {formatTimeAgo(ad.timestamp)}
+            {formatTimeAgo(ad.timestamp, t)}
           </Text>
         </View>
       </View>

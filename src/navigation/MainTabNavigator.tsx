@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, View, TouchableOpacity, Text as RNText } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTranslation } from 'react-i18next';
 import { MainTabParamList } from './types';
 import { HomeStackNavigator } from './HomeStackNavigator';
 import { AccountScreen } from '@screens/AccountScreen';
@@ -12,31 +13,41 @@ import Svg, { Path } from 'react-native-svg';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
-const PlaceholderTab: React.FC = () => (
-  <View style={styles.placeholder}>
-    <Text variant="body" color={colors.textTertiary}>Coming Soon</Text>
-  </View>
-);
-
-const SellScreen: React.FC = () => (
-  <View style={styles.placeholder}>
-    <Text variant="body" color={colors.textTertiary}>Sell</Text>
-  </View>
-);
-
-const SellTabButton: React.FC<{ onPress?: () => void }> = ({ onPress }) => (
-  <TouchableOpacity style={styles.sellButtonWrapper} onPress={onPress} activeOpacity={0.8}>
-    <View style={styles.sellButton}>
-      <Svg width={26} height={26} viewBox="0 0 24 24" fill="none">
-        <Path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill={colors.textPrimary} />
-      </Svg>
+const PlaceholderTab: React.FC = () => {
+  const { t } = useTranslation();
+  return (
+    <View style={styles.placeholder}>
+      <Text variant="body" color={colors.textTertiary}>{t('common.comingSoon')}</Text>
     </View>
-    <RNText style={styles.sellLabel}>SELL</RNText>
-  </TouchableOpacity>
-);
+  );
+};
+
+const SellScreen: React.FC = () => {
+  const { t } = useTranslation();
+  return (
+    <View style={styles.placeholder}>
+      <Text variant="body" color={colors.textTertiary}>{t('common.sell')}</Text>
+    </View>
+  );
+};
+
+const SellTabButton: React.FC<{ onPress?: () => void }> = ({ onPress }) => {
+  const { t } = useTranslation();
+  return (
+    <TouchableOpacity style={styles.sellButtonWrapper} onPress={onPress} activeOpacity={0.8}>
+      <View style={styles.sellButton}>
+        <Svg width={26} height={26} viewBox="0 0 24 24" fill="none">
+          <Path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill={colors.textPrimary} />
+        </Svg>
+      </View>
+      <RNText style={styles.sellLabel}>{t('common.sell')}</RNText>
+    </TouchableOpacity>
+  );
+};
 
 export const MainTabNavigator: React.FC = () => {
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
 
   return (
     <Tab.Navigator
@@ -78,12 +89,12 @@ export const MainTabNavigator: React.FC = () => {
       <Tab.Screen
         name="HomeTab"
         component={HomeStackNavigator}
-        options={{ tabBarLabel: 'HOME' }}
+        options={{ tabBarLabel: t('tabs.home').toUpperCase() }}
       />
       <Tab.Screen
         name="ChatTab"
         component={PlaceholderTab}
-        options={{ tabBarLabel: 'CHATS' }}
+        options={{ tabBarLabel: t('tabs.chat').toUpperCase() }}
       />
       <Tab.Screen
         name="SellTab"
@@ -99,12 +110,12 @@ export const MainTabNavigator: React.FC = () => {
       <Tab.Screen
         name="MyAdsTab"
         component={PlaceholderTab}
-        options={{ tabBarLabel: 'MY ADS' }}
+        options={{ tabBarLabel: t('tabs.myAds').toUpperCase() }}
       />
       <Tab.Screen
         name="AccountTab"
         component={AccountScreen}
-        options={{ tabBarLabel: 'ACCOUNT' }}
+        options={{ tabBarLabel: t('tabs.account').toUpperCase() }}
       />
     </Tab.Navigator>
   );
