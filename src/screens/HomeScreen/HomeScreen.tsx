@@ -11,7 +11,18 @@ import type { HomeScreenProps } from '@navigation/types';
 import { HeroSection } from './components/HeroSection';
 import { CategoriesSection } from './components/CategoriesSection';
 import { AdsSection } from './components/AdsSection';
+import { Carousel } from '@shared/components/Carousel';
 import { styles } from './styles';
+
+const CAROUSEL_IMAGES = [
+  'https://olx-lb-production.s3.eu-west-1.amazonaws.com/image/16129149/db194c95244448b1b1c4710d7962c83d',
+  'https://olx-lb-production.s3.eu-west-1.amazonaws.com/image/16422807/2a344bb6241b472dbd697166959da3c8',
+  'https://olx-lb-production.s3.eu-west-1.amazonaws.com/image/15557442/8139e3f6a15a490495eeab6aba4bac8c',
+  'https://olx-lb-production.s3.eu-west-1.amazonaws.com/image/14685950/93f4c130e3db4728a3739b3fef2d5ac0',
+  'https://olx-lb-production.s3.eu-west-1.amazonaws.com/image/14904268/2f42944992a74d7bbc8a10472982820a',
+  'https://olx-lb-production.s3.eu-west-1.amazonaws.com/image/15283981/9165885fbaa841818675bb74f6dc50c1',
+  'https://olx-lb-production.s3.eu-west-1.amazonaws.com/image/15450623/9395c1cf4f3e459bb06b41955876d821',
+];
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
   const { t, i18n } = useTranslation();
@@ -49,12 +60,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
   }, [searchText, setSearchTextStore, navigation]);
 
   const handleAdPress = useCallback((_ad: Ad) => {
-    // Ad detail screen not in scope — could navigate in the future
+    // Ad detail screen not in scope
   }, []);
 
   const handleLocationPress = useCallback(() => {
     // Location picker — handled on filters screen
   }, []);
+
+  const handleSeeAllCategories = useCallback(() => {
+    navigation.navigate('SearchResults', {});
+  }, [navigation]);
 
   return (
     <ScrollView
@@ -72,10 +87,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
         searchPlaceholder={t('home.searchPlaceholder')}
       />
 
+      <Carousel images={CAROUSEL_IMAGES} />
+
       <CategoriesSection
         categories={categories}
         title={t('home.categories')}
         onCategoryPress={handleCategoryPress}
+        onSeeAll={handleSeeAllCategories}
+        seeAllLabel={t('home.seeAll')}
         language={language}
       />
 

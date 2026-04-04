@@ -21,7 +21,8 @@
   "home": {
     "title": "OLX Lebanon",
     "searchPlaceholder": "Find Cars, Mobile Phones and more...",
-    "categories": "Browse Categories",
+    "categories": "All Categories",
+    "seeAll": "See All",
     "featuredAds": "Featured Ads",
     "recentAds": "Fresh Recommendations"
   },

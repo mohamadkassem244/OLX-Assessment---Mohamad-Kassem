@@ -9,6 +9,8 @@ interface CategoriesSectionProps {
   categories: Category[];
   title: string;
   onCategoryPress: (category: Category) => void;
+  onSeeAll?: () => void;
+  seeAllLabel?: string;
   language?: 'en' | 'ar';
 }
 
@@ -16,11 +18,13 @@ export const CategoriesSection: React.FC<CategoriesSectionProps> = ({
   categories,
   title,
   onCategoryPress,
+  onSeeAll,
+  seeAllLabel,
   language = 'en',
 }) => {
   return (
     <>
-      <SectionHeader title={title} />
+      <SectionHeader title={title} actionLabel={seeAllLabel} onAction={onSeeAll} />
       <FlatList
         data={categories}
         horizontal

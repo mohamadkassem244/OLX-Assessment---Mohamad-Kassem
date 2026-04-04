@@ -21,7 +21,8 @@
   "home": {
     "title": "أو إل إكس لبنان",
     "searchPlaceholder": "ابحث عن سيارات، هواتف والمزيد...",
-    "categories": "تصفح الفئات",
+    "categories": "جميع الفئات",
+    "seeAll": "عرض الكل",
     "featuredAds": "إعلانات مميزة",
     "recentAds": "توصيات جديدة"
   },

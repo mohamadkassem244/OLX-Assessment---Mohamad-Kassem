@@ -1,18 +1,12 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MainTabParamList } from './types';
 import { HomeStackNavigator } from './HomeStackNavigator';
 import { Text } from '@shared/components/base';
 import { colors, fontSize } from '@core/theme';
-
-const TAB_ICONS: Record<string, string> = {
-  HomeTab: '🏠',
-  MyAdsTab: '📋',
-  SellTab: '➕',
-  ChatTab: '💬',
-  AccountTab: '👤',
-};
+import { TabIcon } from '@shared/components/Icons';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
@@ -29,16 +23,18 @@ const SellButton: React.FC = () => (
 );
 
 export const MainTabNavigator: React.FC = () => {
+  const insets = useSafeAreaInsets();
+
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarActiveTintColor: colors.tabActive,
         tabBarInactiveTintColor: colors.tabInactive,
-        tabBarLabelStyle: { fontSize: fontSize.xs },
-        tabBarStyle: styles.tabBar,
-        tabBarIcon: ({ color }) => (
-          <Text style={{ fontSize: 20, color }}>{TAB_ICONS[route.name] ?? '📦'}</Text>
+        tabBarLabelStyle: { fontSize: fontSize.xs, fontFamily: 'Geomanist-Regular' },
+        tabBarStyle: [styles.tabBar, { paddingBottom: Math.max(insets.bottom, 4), height: 56 + Math.max(insets.bottom, 4) }],
+        tabBarIcon: ({ color, focused }) => (
+          <TabIcon name={route.name} color={color} size={22} focused={focused} />
         ),
       })}>
       <Tab.Screen
@@ -59,6 +55,7 @@ export const MainTabNavigator: React.FC = () => {
           tabBarLabelStyle: {
             fontSize: fontSize.xs,
             fontWeight: '700',
+            fontFamily: 'Geomanist-Bold',
           },
         }}
       />
