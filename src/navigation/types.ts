@@ -20,6 +20,7 @@ export type MainTabParamList = {
 export type RootStackParamList = {
   Main: NavigatorScreenParams<MainTabParamList>;
   Locations: { parentExternalID?: string; parentName?: string } | undefined;
+  Search: undefined;
 };
 
 // Screen props helpers
@@ -33,4 +34,5 @@ export type SearchResultsScreenProps = NativeStackScreenProps<HomeStackParamList
 
 export type CategoriesScreenProps = NativeStackScreenProps<HomeStackParamList, 'Categories'>;
 export type LocationsScreenProps = NativeStackScreenProps<RootStackParamList, 'Locations'>;
+export type SearchScreenProps = NativeStackScreenProps<RootStackParamList, 'Search'>;
 export type FiltersScreenProps = NativeStackScreenProps<HomeStackParamList, 'Filters'>;

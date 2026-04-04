@@ -1,8 +1,8 @@
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useRef } from 'react';
 import { ScrollView, RefreshControl } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '@navigation/types';
 import { useCategories } from '@features/categories';
@@ -30,14 +30,15 @@ const CAROUSEL_IMAGES = [
 export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
   const { t, i18n } = useTranslation();
   const language = (i18n.language === 'ar' ? 'ar' : 'en') as 'en' | 'ar';
-  const [searchText, setSearchText] = useState('');
   const insets = useSafeAreaInsets();
   const rootNavigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
   const setCategoryId = useFilterStore((s) => s.setCategoryId);
-  const setSearchTextStore = useFilterStore((s) => s.setSearchText);
   const locationId = useFilterStore((s) => s.locationId);
   const storedLocationName = useFilterStore((s) => s.locationName);
+
+  // Track if we just came back from the Search modal
+  const pendingSearchRef = useRef(false);
 
   const { data: categories = [] } = useCategories();
 
@@ -71,12 +72,23 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
     [setCategoryId, navigation],
   );
 
-  const handleSearchSubmit = useCallback(() => {
-    if (searchText.trim()) {
-      setSearchTextStore(searchText.trim());
-      navigation.navigate('SearchResults', { searchText: searchText.trim() });
-    }
-  }, [searchText, setSearchTextStore, navigation]);
+  const handleSearchPress = useCallback(() => {
+    pendingSearchRef.current = true;
+    rootNavigation.navigate('Search');
+  }, [rootNavigation]);
+
+  // When returning from Search modal, if searchText was set in the store, navigate to SearchResults
+  useFocusEffect(
+    useCallback(() => {
+      if (pendingSearchRef.current) {
+        pendingSearchRef.current = false;
+        const currentSearch = useFilterStore.getState().searchText;
+        if (currentSearch.trim()) {
+          navigation.navigate('SearchResults', { searchText: currentSearch.trim() });
+        }
+      }
+    }, [navigation]),
+  );
 
   const handleAdPress = useCallback((_ad: Ad) => {
     // Ad detail screen not in scope
@@ -99,9 +111,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
       }>
       <HeroSection
         locationName={locationName}
-        searchText={searchText}
-        onSearchChange={setSearchText}
-        onSearchSubmit={handleSearchSubmit}
+        onSearchPress={handleSearchPress}
         onLocationPress={handleLocationPress}
         searchPlaceholder={t('home.searchPlaceholder')}
       />

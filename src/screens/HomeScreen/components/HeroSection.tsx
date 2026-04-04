@@ -8,21 +8,17 @@ import Svg, { Path } from 'react-native-svg';
 
 interface HeroSectionProps {
   locationName: string;
-  searchText: string;
-  onSearchChange: (text: string) => void;
-  onSearchSubmit: () => void;
-  onLocationPress: () => void;
   searchPlaceholder: string;
+  onSearchPress: () => void;
+  onLocationPress: () => void;
   onNotificationPress?: () => void;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   locationName,
-  searchText,
-  onSearchChange,
-  onSearchSubmit,
-  onLocationPress,
   searchPlaceholder,
+  onSearchPress,
+  onLocationPress,
   onNotificationPress,
 }) => {
   return (
@@ -53,12 +49,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </TouchableOpacity>
       </View>
 
-      <SearchBar
-        value={searchText}
-        placeholder={searchPlaceholder}
-        onChangeText={onSearchChange}
-        onSubmit={onSearchSubmit}
-      />
+      <TouchableOpacity onPress={onSearchPress} activeOpacity={0.7}>
+        <SearchBar
+          value=""
+          placeholder={searchPlaceholder}
+          onChangeText={() => {}}
+          editable={false}
+        />
+      </TouchableOpacity>
     </View>
   );
 };

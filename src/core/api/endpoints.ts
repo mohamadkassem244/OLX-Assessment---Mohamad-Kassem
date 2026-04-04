@@ -12,4 +12,6 @@ export const searchIndices = {
   adsAr: 'olx-lb-production-ads-ar',
   locationsEn: 'olx-lb-production-locations-en',
   locationsAr: 'olx-lb-production-locations-ar',
+  searchQueriesEn: 'olx-lb-production-frequent-search-queries-en',
+  searchQueriesAr: 'olx-lb-production-frequent-search-queries-ar',
 } as const;
