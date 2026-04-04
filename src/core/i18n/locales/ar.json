@@ -49,8 +49,12 @@
   "locations": {
     "title": "المواقع",
     "searchPlaceholder": "ابحث عن منطقة أو مدينة أو دولة",
+    "searchIn": "بحث في {{location}}",
     "useCurrentLocation": "استخدام الموقع الحالي",
     "seeAllInLebanon": "عرض الكل في لبنان",
+    "seeAdsInAll": "عرض الإعلانات في كل {{location}}",
+    "popularIn": "الأكثر شعبية في {{location}}",
+    "allIn": "الكل في {{location}}",
     "chooseRegion": "اختر المنطقة",
     "lebanon": "لبنان"
   },

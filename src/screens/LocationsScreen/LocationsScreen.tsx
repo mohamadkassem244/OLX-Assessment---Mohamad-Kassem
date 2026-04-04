@@ -82,8 +82,9 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
   const [currentParentName, setCurrentParentName] = useState<string | undefined>(
     route.params?.parentName,
   );
+  const [popularChildren, setPopularChildren] = useState<Location[]>([]);
   const [navHistory, setNavHistory] = useState<
-    Array<{ parentID?: string; parentName?: string }>
+    Array<{ parentID?: string; parentName?: string; popularChildren?: Location[] }>
   >([]);
 
   const isSubLevel = !!currentParentID;
@@ -128,12 +129,13 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
       const locName = language === 'ar' ? location.name : location.name_l1;
       setNavHistory((prev) => [
         ...prev,
-        { parentID: currentParentID, parentName: currentParentName },
+        { parentID: currentParentID, parentName: currentParentName, popularChildren },
       ]);
       setCurrentParentID(location.externalID);
       setCurrentParentName(locName);
+      setPopularChildren(location.children ?? []);
     },
-    [language, currentParentID, currentParentName],
+    [language, currentParentID, currentParentName, popularChildren],
   );
 
   const handleBack = useCallback(() => {
@@ -142,9 +144,11 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
       setNavHistory((h) => h.slice(0, -1));
       setCurrentParentID(prev.parentID);
       setCurrentParentName(prev.parentName);
+      setPopularChildren(prev.popularChildren ?? []);
     } else if (isSubLevel) {
       setCurrentParentID(undefined);
       setCurrentParentName(undefined);
+      setPopularChildren([]);
     } else {
       navigation.goBack();
     }
@@ -165,6 +169,13 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
     setLocationId('0-1', t('locations.lebanon'));
     navigation.goBack();
   }, [setLocationId, navigation, t]);
+
+  const handleSeeAllInParent = useCallback(() => {
+    if (currentParentID && currentParentName) {
+      setLocationId(currentParentID, currentParentName);
+      navigation.goBack();
+    }
+  }, [setLocationId, navigation, currentParentID, currentParentName]);
 
   const handleClear = useCallback(() => {
     setSearchText('');
@@ -210,7 +221,57 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
   );
 
   const ListHeader = useMemo(() => {
-    if (isSearching || isSubLevel) return null;
+    if (isSearching) return null;
+
+    if (isSubLevel) {
+      const parentLabel = currentParentName ?? '';
+      return (
+        <View>
+          {/* See Ads in All [Parent] */}
+          <TouchableOpacity
+            style={styles.actionRow}
+            onPress={handleSeeAllInParent}
+            activeOpacity={0.6}>
+            <Text style={styles.seeAllText}>
+              {t('locations.seeAdsInAll', { location: parentLabel })}
+            </Text>
+          </TouchableOpacity>
+
+          {/* Popular section */}
+          {popularChildren.length > 0 && (
+            <>
+              <View style={styles.sectionHeader}>
+                <Text style={styles.sectionHeaderText}>
+                  {t('locations.popularIn', { location: parentLabel }).toUpperCase()}
+                </Text>
+              </View>
+              {popularChildren.map((child) => {
+                const childName = language === 'ar' ? child.name : child.name_l1;
+                return (
+                  <TouchableOpacity
+                    key={child.externalID}
+                    style={styles.regionRow}
+                    onPress={() => handleLocationSelect(child)}
+                    activeOpacity={0.6}>
+                    <Text style={styles.regionName} numberOfLines={1}>
+                      {childName}, {parentLabel}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </>
+          )}
+
+          {/* All in [Parent] header */}
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionHeaderText}>
+              {t('locations.allIn', { location: parentLabel }).toUpperCase()}
+            </Text>
+          </View>
+        </View>
+      );
+    }
+
     return (
       <View>
         {/* See all in Lebanon */}
@@ -227,7 +288,7 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
         </View>
       </View>
     );
-  }, [isSearching, isSubLevel, handleSeeAllLebanon]);
+  }, [isSearching, isSubLevel, handleSeeAllLebanon, handleSeeAllInParent, currentParentName, popularChildren, language, handleLocationSelect, t]);
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
@@ -251,7 +312,11 @@ export const LocationsScreen: React.FC<LocationsScreenProps> = ({ navigation, ro
           <TextInput
             ref={searchInputRef}
             style={styles.searchInput}
-            placeholder={t('locations.searchPlaceholder')}
+            placeholder={
+              isSubLevel
+                ? t('locations.searchIn', { location: currentParentName })
+                : t('locations.searchPlaceholder')
+            }
             placeholderTextColor={colors.textTertiary}
             value={searchText}
             onChangeText={setSearchText}

@@ -49,8 +49,12 @@
   "locations": {
     "title": "Locations",
     "searchPlaceholder": "Search area, city or country",
+    "searchIn": "Search in {{location}}",
     "useCurrentLocation": "Use current location",
     "seeAllInLebanon": "See all in Lebanon",
+    "seeAdsInAll": "See Ads in All {{location}}",
+    "popularIn": "POPULAR IN {{location}}",
+    "allIn": "ALL IN {{location}}",
     "chooseRegion": "Choose region",
     "lebanon": "Lebanon"
   },
