@@ -61,6 +61,18 @@ export const MainTabNavigator: React.FC = () => {
         tabBarIcon: ({ focused }) => (
           <TabIcon name={route.name} color={colors.textPrimary} size={24} focused={focused} />
         ),
+        tabBarButton: (props) => {
+          const { style, children, onPress, onLongPress } = props;
+          return (
+            <TouchableOpacity
+              style={style as any}
+              onPress={onPress ?? undefined}
+              onLongPress={onLongPress ?? undefined}
+              activeOpacity={1}>
+              {children}
+            </TouchableOpacity>
+          );
+        },
       })}>
       <Tab.Screen
         name="HomeTab"
