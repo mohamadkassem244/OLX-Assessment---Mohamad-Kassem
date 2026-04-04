@@ -8,7 +8,6 @@ import type { RootStackParamList } from '@navigation/types';
 import { useCategories } from '@features/categories';
 import { useAds } from '@features/ads';
 import { useFilterStore } from '@features/filters';
-import { useLocations } from '@features/locations';
 import { DEFAULT_FILTER_STATE } from '@core/types';
 import type { Category, Ad } from '@core/types';
 import type { HomeScreenProps } from '@navigation/types';
@@ -38,16 +37,15 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
   const setCategoryId = useFilterStore((s) => s.setCategoryId);
   const setSearchTextStore = useFilterStore((s) => s.setSearchText);
   const locationId = useFilterStore((s) => s.locationId);
+  const storedLocationName = useFilterStore((s) => s.locationName);
 
   const { data: categories = [] } = useCategories();
-  const { data: locations = [] } = useLocations(language);
 
   const locationName = useMemo(() => {
     if (!locationId || locationId === '0-1') return t('common.allLocations');
-    const found = locations.find(l => l.externalID === locationId);
-    if (found) return language === 'ar' ? found.name_l1 : found.name;
+    if (storedLocationName) return storedLocationName;
     return t('common.allLocations');
-  }, [locationId, locations, language, t]);
+  }, [locationId, storedLocationName, t]);
 
   const {
     data: adsData,
