@@ -4,6 +4,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MainTabParamList } from './types';
 import { HomeStackNavigator } from './HomeStackNavigator';
+import { AccountScreen } from '@screens/AccountScreen';
 import { Text } from '@shared/components/base';
 import { colors, fontSize } from '@core/theme';
 import { TabIcon } from '@shared/components/Icons';
@@ -102,7 +103,7 @@ export const MainTabNavigator: React.FC = () => {
       />
       <Tab.Screen
         name="AccountTab"
-        component={PlaceholderTab}
+        component={AccountScreen}
         options={{ tabBarLabel: 'ACCOUNT' }}
       />
     </Tab.Navigator>
