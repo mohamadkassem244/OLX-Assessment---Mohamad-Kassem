@@ -1,5 +1,6 @@
 import React, { useState, useCallback, useMemo } from 'react';
 import { View, ScrollView, TouchableOpacity } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { Text, Button, Input } from '@shared/components/base';
 import { Divider } from '@shared/components/base';
@@ -96,9 +97,10 @@ export const FiltersScreen: React.FC<FiltersScreenProps> = ({ navigation }) => {
   }, [resetFilters]);
 
   const handleClose = useCallback(() => navigation.goBack(), [navigation]);
+  const insets = useSafeAreaInsets();
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { paddingTop: insets.top }]}>
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={handleClose} style={styles.closeButton}>

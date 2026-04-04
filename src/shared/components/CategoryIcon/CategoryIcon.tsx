@@ -5,15 +5,19 @@ import { colors } from '@core/theme';
 import { styles } from './styles';
 
 const CATEGORY_EMOJIS: Record<string, string> = {
-  '129': '🚗',
-  '138': '🏠',
-  '147': '📱',
-  '186': '💼',
-  '168': '🔧',
-  '157': '🛋️',
-  '177': '🐕',
-  '198': '🎨',
-  '210': '📚',
+  '129': '🚗',  // Vehicles
+  '138': '🏠',  // Properties
+  '147': '📱',  // Mobile Phones
+  '20': '💻',   // Electronics
+  '6': '🛋️',   // Home Furniture
+  '17': '💼',   // Business
+  '14': '🐕',   // Pets
+  '223': '👶',  // Kids & Babies
+  '227': '⚽',  // Sports
+  '230': '🎨',  // Hobbies
+  '100': '💼',  // Jobs
+  '206': '👗',  // Fashion
+  '241': '🔧',  // Services
 };
 
 const DEFAULT_EMOJI = '📦';

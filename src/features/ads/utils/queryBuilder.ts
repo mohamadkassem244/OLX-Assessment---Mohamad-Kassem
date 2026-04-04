@@ -116,6 +116,7 @@ export function buildSearchQuery(
     sort: buildSort(filters.sortBy),
     from: filters.page * filters.size,
     size: filters.size,
+    track_total_hits: true,
     _source: [
       'id',
       'externalID',

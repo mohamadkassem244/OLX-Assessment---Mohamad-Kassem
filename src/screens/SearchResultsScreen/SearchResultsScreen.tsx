@@ -1,5 +1,6 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { View, FlatList, ActivityIndicator, RefreshControl } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { useAds } from '@features/ads';
 import { useFilterStore } from '@features/filters';
@@ -20,6 +21,7 @@ export const SearchResultsScreen: React.FC<SearchResultsScreenProps> = ({
 }) => {
   const { t, i18n } = useTranslation();
   const language = (i18n.language === 'ar' ? 'ar' : 'en') as 'en' | 'ar';
+  const insets = useSafeAreaInsets();
 
   const filters = useFilterStore();
   const setCondition = useFilterStore((s) => s.setCondition);
@@ -154,7 +156,7 @@ export const SearchResultsScreen: React.FC<SearchResultsScreenProps> = ({
   };
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { paddingTop: insets.top }]}>
       <View style={styles.headerWrapper}>
         <ResultsHeader
           searchText={localSearch}

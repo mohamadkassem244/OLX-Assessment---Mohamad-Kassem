@@ -6,6 +6,14 @@ import { HomeStackNavigator } from './HomeStackNavigator';
 import { Text } from '@shared/components/base';
 import { colors, fontSize } from '@core/theme';
 
+const TAB_ICONS: Record<string, string> = {
+  HomeTab: '🏠',
+  MyAdsTab: '📋',
+  SellTab: '➕',
+  ChatTab: '💬',
+  AccountTab: '👤',
+};
+
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
 const PlaceholderTab: React.FC = () => (
@@ -23,13 +31,16 @@ const SellButton: React.FC = () => (
 export const MainTabNavigator: React.FC = () => {
   return (
     <Tab.Navigator
-      screenOptions={{
+      screenOptions={({ route }) => ({
         headerShown: false,
         tabBarActiveTintColor: colors.tabActive,
         tabBarInactiveTintColor: colors.tabInactive,
         tabBarLabelStyle: { fontSize: fontSize.xs },
         tabBarStyle: styles.tabBar,
-      }}>
+        tabBarIcon: ({ color }) => (
+          <Text style={{ fontSize: 20, color }}>{TAB_ICONS[route.name] ?? '📦'}</Text>
+        ),
+      })}>
       <Tab.Screen
         name="HomeTab"
         component={HomeStackNavigator}

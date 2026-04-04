@@ -2,9 +2,9 @@ export const API_BASE_URL = 'https://www.olx.com.lb/api';
 export const SEARCH_BASE_URL = 'https://search.mena.sector.run';
 
 export const endpoints = {
-  categories: `${API_BASE_URL}/categories`,
-  categoryFields: `${API_BASE_URL}/categoryFields`,
-  msearch: `${SEARCH_BASE_URL}/_msearch`,
+  categories: '/categories',
+  categoryFields: '/categoryFields',
+  msearch: '/_msearch',
 } as const;
 
 export const searchIndices = {

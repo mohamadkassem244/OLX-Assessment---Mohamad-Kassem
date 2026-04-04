@@ -1,5 +1,9 @@
 import axios from 'axios';
+import { encode as btoa } from './base64';
 import { API_BASE_URL, SEARCH_BASE_URL } from './endpoints';
+
+const ES_USER = 'olx-lb-production-search';
+const ES_PASS = '>s+O3=s9@I4DF0Ia%ug?7QPuy2{Dj[Fr';
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -15,6 +19,7 @@ export const searchClient = axios.create({
   timeout: 15000,
   headers: {
     'Content-Type': 'application/x-ndjson',
+    Authorization: `Basic ${btoa(`${ES_USER}:${ES_PASS}`)}`,
   },
 });
 

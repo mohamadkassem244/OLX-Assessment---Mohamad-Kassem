@@ -1,5 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import { ScrollView, RefreshControl } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { useCategories } from '@features/categories';
 import { useAds } from '@features/ads';
@@ -16,6 +17,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
   const { t, i18n } = useTranslation();
   const language = (i18n.language === 'ar' ? 'ar' : 'en') as 'en' | 'ar';
   const [searchText, setSearchText] = useState('');
+  const insets = useSafeAreaInsets();
 
   const setCategoryId = useFilterStore((s) => s.setCategoryId);
   const setSearchTextStore = useFilterStore((s) => s.setSearchText);
@@ -56,7 +58,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
 
   return (
     <ScrollView
-      style={styles.container}
+      style={[styles.container, { paddingTop: insets.top }]}
       contentContainerStyle={styles.scrollContent}
       refreshControl={
         <RefreshControl refreshing={isRefetching} onRefresh={() => refetch()} />
